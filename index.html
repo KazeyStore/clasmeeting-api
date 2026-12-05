@@ -4,182 +4,707 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pendaftaran Class Meeting 2026</title>
+<title>Class Meeting 2026</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
+:root{
+  --navy:#101a38;
+  --blue:#1768e8;
+  --cyan:#45d8ff;
+  --purple:#8255e9;
+  --green:#20b981;
+  --orange:#f59b38;
+  --white:#fff;
+  --muted:#71809a;
+}
 *{box-sizing:border-box}
-body{margin:0;background:#f3f6fc;color:#172554;font-family:Arial,sans-serif}
-header{position:sticky;top:0;z-index:5;background:white;padding:12px;box-shadow:0 3px 12px #0001}
-.logos{display:flex;justify-content:center;gap:12px;border:1px solid #dbeafe;border-radius:15px;padding:8px;max-width:400px;margin:auto}
-.logos img{width:55px;height:55px;object-fit:contain}
-h1{text-align:center;font-size:18px;color:#17458f;margin:12px 0 5px}
-.sub{text-align:center;font-size:12px;color:#64748b}
-.hero{background:linear-gradient(120deg,#102e69,#1675e8);color:white;text-align:center;padding:25px 12px}
-.hero h2{margin:0}
-#countdown{display:inline-block;background:#ffffff20;padding:12px;border-radius:10px;font-size:13px}
-main{max-width:620px;margin:20px auto;padding:0 14px}
-.card{background:white;padding:20px;border-radius:16px;margin-bottom:16px;box-shadow:0 4px 16px #00000008}
-h3{color:#17458f;margin-top:0}
-label{display:block;font-weight:bold;font-size:13px;margin:14px 0 7px}
-input,select{width:100%;padding:13px;border:1px solid #dbe3ef;border-radius:9px;font-size:14px;background:white}
-input:focus,select:focus{outline:2px solid #93c5fd}
-.member{background:#f3f7ff;padding:12px;border-radius:12px;margin-top:12px}
-.member h4{margin:0 0 10px;color:#1d4ed8}
-button{width:100%;padding:15px;background:#1765d1;color:white;border:0;border-radius:10px;font-weight:bold;font-size:15px;margin-top:18px;cursor:pointer}
-button:disabled{opacity:.5}
-.note{font-size:12px;color:#64748b;line-height:1.6}
-#pesan{margin-top:12px;font-size:13px;overflow-wrap:anywhere}
-footer{text-align:center;padding:20px;color:#64748b;font-size:12px}
-.success{background:#dcfce7;color:#166534;padding:18px;border-radius:12px;text-align:center}
-.success span{font-size:40px;display:block}
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:#f2f5fc;
+  color:#17233f;
+}
+header{
+  position:sticky;
+  top:0;
+  z-index:20;
+  background:#fff;
+  box-shadow:0 4px 20px #101a3812;
+  padding:12px 16px;
+}
+.logo-frame{
+  max-width:430px;
+  margin:auto;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:18px;
+  padding:9px;
+  border:1px solid #dce5f6;
+  border-radius:16px;
+  background:#f8faff;
+}
+.logo-frame img{
+  width:48px;
+  height:48px;
+  object-fit:contain;
+}
+.header-title{
+  text-align:center;
+  color:#183c83;
+  font-size:17px;
+  font-weight:900;
+  margin:11px 0 4px;
+}
+.header-sub{
+  text-align:center;
+  font-size:11px;
+  color:#8290a9;
+  letter-spacing:2px;
+}
+.hero{
+  position:relative;
+  overflow:hidden;
+  padding:38px 18px 32px;
+  text-align:center;
+  color:white;
+  background:
+    radial-gradient(circle at 10% 20%,#1768e8 0,transparent 32%),
+    radial-gradient(circle at 90% 80%,#7544d5 0,transparent 35%),
+    linear-gradient(135deg,#0c1531,#142b5d);
+}
+.hero:before,.hero:after{
+  content:"";
+  position:absolute;
+  width:180px;
+  height:180px;
+  border:1px solid #ffffff16;
+  transform:rotate(45deg);
+  border-radius:30px;
+}
+.hero:before{left:-110px;top:-100px}
+.hero:after{right:-110px;bottom:-110px}
+.hero-content{position:relative;z-index:1}
+.eyebrow{
+  display:inline-block;
+  padding:7px 13px;
+  border:1px solid #ffffff45;
+  border-radius:30px;
+  font-size:10px;
+  letter-spacing:2px;
+  color:#a8eaff;
+  font-weight:bold;
+}
+.hero h2{
+  font-size:clamp(30px,8vw,48px);
+  font-weight:1000;
+  margin:18px 0 5px;
+  line-height:1.05;
+}
+.hero h2 span{color:var(--cyan)}
+.hero p{color:#d1ddf6;font-size:13px}
+.hero-date{
+  display:inline-block;
+  background:#ffffff15;
+  border:1px solid #ffffff30;
+  border-radius:12px;
+  padding:12px 18px;
+  margin-top:10px;
+  font-size:12px;
+}
+.countdown{
+  max-width:380px;
+  margin:22px auto 0;
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:8px;
+}
+.time-box{
+  padding:12px 4px;
+  background:#ffffff13;
+  border:1px solid #ffffff20;
+  border-radius:12px;
+}
+.time-box strong{
+  display:block;
+  font-size:24px;
+  color:white;
+}
+.time-box small{
+  color:#b7c9e8;
+  font-size:9px;
+  letter-spacing:1px;
+}
+main{
+  max-width:720px;
+  margin:25px auto;
+  padding:0 14px;
+}
+.section-heading{
+  margin:27px 0 14px;
+}
+.section-heading small{
+  color:var(--blue);
+  font-weight:bold;
+  letter-spacing:2px;
+  font-size:10px;
+}
+.section-heading h2{
+  margin:6px 0;
+  font-size:22px;
+  color:var(--navy);
+}
+.section-heading p{
+  margin:0;
+  font-size:12px;
+  color:var(--muted);
+}
+.competition-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:11px;
+}
+.competition{
+  position:relative;
+  padding:16px 13px;
+  border-radius:16px;
+  color:white;
+  overflow:hidden;
+  min-height:110px;
+}
+.competition:after{
+  content:"";
+  position:absolute;
+  right:-22px;
+  bottom:-35px;
+  width:100px;
+  height:100px;
+  border:15px solid #ffffff17;
+  border-radius:50%;
+}
+.competition .number{
+  font-size:10px;
+  opacity:.8;
+  font-weight:bold;
+}
+.competition h3{
+  margin:11px 0 4px;
+  color:white;
+  font-size:16px;
+}
+.competition p{margin:0;font-size:10px;opacity:.85}
+.c1{background:linear-gradient(135deg,#1474e9,#1646a5)}
+.c2{background:linear-gradient(135deg,#8658e9,#4c36a6)}
+.c3{background:linear-gradient(135deg,#16a77a,#08785f)}
+.c4{background:linear-gradient(135deg,#f6a13e,#d56b20)}
+.c5{
+  background:linear-gradient(135deg,#0c9ab8,#1763b5);
+  grid-column:1/-1;
+}
+.card{
+  background:white;
+  border:1px solid #e8edf7;
+  border-radius:19px;
+  padding:20px;
+  box-shadow:0 8px 28px #152b5010;
+  margin-top:18px;
+}
+.card-title{
+  display:flex;
+  align-items:center;
+  gap:11px;
+  margin-bottom:17px;
+}
+.card-icon{
+  width:39px;
+  height:39px;
+  border-radius:12px;
+  display:grid;
+  place-items:center;
+  background:#eaf2ff;
+  color:#1768e8;
+  font-size:20px;
+}
+.card-title h3{margin:0;font-size:17px;color:var(--navy)}
+.card-title p{margin:4px 0 0;font-size:11px;color:var(--muted)}
+label{
+  display:block;
+  font-size:12px;
+  font-weight:bold;
+  margin:14px 0 7px;
+  color:#34415b;
+}
+input,select{
+  display:block;
+  width:100%;
+  min-width:0;
+  border:1px solid #dce4f0;
+  border-radius:10px;
+  background:#fbfcff;
+  padding:13px;
+  font-size:14px;
+  color:#17233f;
+}
+input:focus,select:focus{
+  outline:2px solid #a8c9ff;
+  border-color:#3982ee;
+  background:white;
+}
+.team-section{
+  margin-top:17px;
+  padding:15px;
+  background:#f5f8ff;
+  border:1px solid #e2eaff;
+  border-radius:14px;
+}
+.team-section h4{
+  margin:0 0 6px;
+  font-size:14px;
+  color:#1c4c9b;
+}
+.help{
+  font-size:11px;
+  color:#77849a;
+  line-height:1.5;
+  margin:5px 0 12px;
+}
+.member-row{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 105px;
+  gap:8px;
+  margin:9px 0;
+}
+.member-row input{font-size:12px;padding:11px 9px}
+.reserve-row{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 95px 36px;
+  gap:6px;
+  margin:9px 0;
+}
+.reserve-row input{font-size:12px;padding:11px 8px}
+.remove-btn{
+  border:0;
+  background:#ffe7e7;
+  color:#c33;
+  border-radius:8px;
+  font-size:17px;
+  cursor:pointer;
+}
+.add-btn{
+  width:100%;
+  padding:11px;
+  background:#e6efff;
+  color:#1756a7;
+  border:1px dashed #83aeea;
+  border-radius:9px;
+  font-weight:bold;
+  cursor:pointer;
+  margin-top:9px;
+}
+.main-btn{
+  width:100%;
+  border:0;
+  padding:16px;
+  border-radius:11px;
+  color:white;
+  background:linear-gradient(100deg,#1768e8,#784be2);
+  font-size:14px;
+  font-weight:900;
+  letter-spacing:.5px;
+  cursor:pointer;
+  margin-top:20px;
+  box-shadow:0 7px 18px #1768e833;
+}
+.main-btn:disabled{opacity:.55;cursor:not-allowed}
+.notice{
+  padding:12px;
+  border-radius:10px;
+  background:#eff6ff;
+  color:#31558a;
+  font-size:11px;
+  line-height:1.6;
+  margin-top:14px;
+}
+#pesan{margin-top:14px;font-size:13px;overflow-wrap:anywhere}
+.success{
+  text-align:center;
+  padding:20px;
+  background:#e9fbf2;
+  color:#11784e;
+  border-radius:14px;
+}
+.success .check{
+  width:65px;
+  height:65px;
+  border-radius:50%;
+  background:#c8f5dc;
+  display:grid;
+  place-items:center;
+  font-size:38px;
+  margin:0 auto 12px;
+  animation:pop .4s ease;
+}
+@keyframes pop{
+  from{transform:scale(.3);opacity:0}
+  to{transform:scale(1);opacity:1}
+}
+footer{
+  margin-top:35px;
+  background:#101a38;
+  color:#c5d2ed;
+  padding:25px 15px;
+  text-align:center;
+  font-size:11px;
+  line-height:1.8;
+}
+footer strong{color:#55d7ff}
+@media(max-width:420px){
+  .competition-grid{gap:8px}
+  .competition{padding:13px 10px}
+  .competition h3{font-size:14px}
+  .member-row{grid-template-columns:minmax(0,1fr) 88px}
+  .reserve-row{grid-template-columns:minmax(0,1fr) 82px 32px}
+  .card{padding:16px}
+}
 </style>
 </head>
+
 <body>
 
 <header>
-<div class="logos">
-<img src="https://placehold.co/100x100?text=LOGO+1" alt="Logo 1">
-<img src="https://placehold.co/100x100?text=LOGO+2" alt="Logo 2">
-<img src="https://placehold.co/100x100?text=LOGO+3" alt="Logo 3">
-</div>
-<h1>PENDAFTARAN LOMBA CLASS MEETING 2026</h1>
-<div class="sub">FORMULIR RESMI PESERTA</div>
+  <div class="logo-frame">
+    <img src="https://cdn.phototourl.com/anon/2026-12-05-bac233d0-013e-4755-bbb5-a2371f60255e.png" alt="Logo 1">
+    <img src="https://cdn.phototourl.com/anon/2026-12-05-f3213c3e-a632-4973-96fb-969e44540d69.png" alt="Logo 2">
+    <img src="https://cdn.phototourl.com/anon/2026-12-05-180e5d03-7f53-4c18-a13a-0383b1c04603.png">
+  </div>
+  <div class="header-title">PENDAFTARAN LOMBA CLASS MEETING 2026</div>
+  <div class="header-sub">OFFICIAL REGISTRATION WEBSITE</div>
 </header>
 
 <section class="hero">
-<h2>CLASS MEETING 2026</h2>
-<p>Tunjukkan kemampuan dan sportivitasmu!</p>
-<div id="countdown">Memuat jadwal...</div>
+  <div class="hero-content">
+    <div class="eyebrow">SCHOOL SPORT & ESPORTS FESTIVAL</div>
+    <h2>LET'S PLAY.<br><span>LET'S WIN.</span></h2>
+    <p>Satukan semangat, tunjukkan kemampuan, raih kemenangan!</p>
+    <div class="hero-date">7 – 11 DESEMBER 2026 · 21.00 WITA</div>
+
+    <div class="countdown" id="countdown">
+      <div class="time-box"><strong>00</strong><small>HARI</small></div>
+      <div class="time-box"><strong>00</strong><small>JAM</small></div>
+      <div class="time-box"><strong>00</strong><small>MENIT</small></div>
+      <div class="time-box"><strong>00</strong><small>DETIK</small></div>
+    </div>
+  </div>
 </section>
 
 <main>
-<div class="card">
-<h3>Formulir Pendaftaran</h3>
 
-<form id="formPendaftaran">
-<label>Nama Ketua / Peserta</label>
-<input id="nama" required maxlength="100" placeholder="Nama lengkap">
+  <div class="section-heading">
+    <small>THE COMPETITIONS</small>
+    <h2>Cabang Perlombaan</h2>
+    <p>Pilih kompetisi favoritmu dan daftarkan tim terbaikmu.</p>
+  </div>
 
-<label>Kelas</label>
-<input id="kelas" required maxlength="30" placeholder="Contoh: X IPA 1">
+  <div class="competition-grid">
+    <div class="competition c1">
+      <div class="number">01 / ESPORTS</div>
+      <h3>FREE FIRE</h3>
+      <p>Battle Royale Competition</p>
+    </div>
+    <div class="competition c2">
+      <div class="number">02 / ESPORTS</div>
+      <h3>MOBILE LEGEND</h3>
+      <p>MOBA Competition</p>
+    </div>
+    <div class="competition c3">
+      <div class="number">03 / GAMING</div>
+      <h3>EFOOTBALL</h3>
+      <p>Football Gaming</p>
+    </div>
+    <div class="competition c4">
+      <div class="number">04 / SPORTS</div>
+      <h3>FUTSAL</h3>
+      <p>Football Competition</p>
+    </div>
+    <div class="competition c5">
+      <div class="number">05 / CREATIVITY</div>
+      <h3>DESIGN POSTER</h3>
+      <p>Creative Design Competition</p>
+    </div>
+  </div>
 
-<label>Nomor WhatsApp</label>
-<input id="whatsapp" type="tel" required maxlength="20" placeholder="08xxxxxxxxxx">
+  <div class="section-heading">
+    <small>JOIN THE COMPETITION</small>
+    <h2>Formulir Pendaftaran</h2>
+    <p>Isi formulir dengan data yang benar.</p>
+  </div>
 
-<label>Pilih Lomba</label>
-<select id="lomba" required>
-<option value="">-- Pilih lomba --</option>
-<option>Free Fire</option>
-<option>Mobile Legend</option>
-<option>Efootball</option>
-<option>Futsal</option>
-<option>Design Poster</option>
-</select>
+  <div class="card">
+    <div class="card-title">
+      <div class="card-icon">✦</div>
+      <div>
+        <h3>Data Pendaftaran</h3>
+        <p>Informasi peserta dan tim</p>
+      </div>
+    </div>
 
-<div id="tim"></div>
+    <form id="formPendaftaran">
 
-<p class="note">Pastikan semua data benar. Nomor WhatsApp digunakan panitia untuk keperluan kegiatan dan tidak ditampilkan kepada publik.</p>
+      <label>Pilih Cabang Lomba</label>
+      <select id="lomba" required>
+        <option value="">-- Pilih perlombaan --</option>
+        <option>Free Fire</option>
+        <option>Mobile Legend</option>
+        <option>Efootball</option>
+        <option>Futsal</option>
+        <option>Design Poster</option>
+      </select>
 
-<button id="kirim" type="submit">KIRIM PENDAFTARAN</button>
-<div id="pesan" aria-live="polite"></div>
-</form>
-</div>
+      <div id="formIndividu" hidden>
+        <label>Nama Lengkap Peserta</label>
+        <input id="namaIndividu" maxlength="100" placeholder="Masukkan nama peserta">
+
+        <label>Kelas</label>
+        <input id="kelasIndividu" maxlength="30" placeholder="Contoh: X IPA 1">
+      </div>
+
+      <div id="formTim" hidden>
+        <div class="team-section">
+          <h4>✦ Identitas Tim</h4>
+
+          <label>Nama Tim</label>
+          <input id="namaTim" maxlength="100" placeholder="Masukkan nama tim">
+
+          <label>Nama Kapten Tim</label>
+          <input id="namaKapten" maxlength="100" placeholder="Nama lengkap kapten">
+
+          <label>Kelas Kapten</label>
+          <input id="kelasKapten" maxlength="30" placeholder="Kelas kapten">
+        </div>
+
+        <div class="team-section">
+          <h4>✦ Anggota Inti</h4>
+          <p class="help" id="infoInti"></p>
+          <div id="anggotaInti"></div>
+        </div>
+
+        <div class="team-section">
+          <h4>✦ Anggota Cadangan</h4>
+          <p class="help">Tidak wajib. Tambahkan anggota cadangan jika ada.</p>
+          <div id="anggotaCadangan"></div>
+          <button type="button" class="add-btn" id="tambahCadangan">
+            + Tambah Cadangan
+          </button>
+        </div>
+      </div>
+
+      <label>Nomor WhatsApp</label>
+      <input id="whatsapp" type="tel" required maxlength="20"
+        placeholder="Contoh: 08xxxxxxxxxx">
+
+      <div class="notice">
+        Pastikan data sudah benar sebelum dikirim. Nomor WhatsApp hanya digunakan panitia untuk keperluan kegiatan.
+      </div>
+
+      <button class="main-btn" id="kirim" type="submit">
+        KIRIM PENDAFTARAN →
+      </button>
+
+      <div id="pesan" aria-live="polite"></div>
+    </form>
+  </div>
 </main>
 
-<footer>CLASS MEETING 2026 · Panitia Pelaksana</footer>
+<footer>
+  <strong>CLASS MEETING 2026</strong><br>
+  SCHOOL SPORT & ESPORTS FESTIVAL<br>
+  Together in Competition, United in Spirit.
+</footer>
 
 <script>
 const SUPABASE_URL = "https://vgvqunaouxvconyjprez.supabase.co";
 const SUPABASE_KEY = "sb_publishable_NwYxCjAPQ4rTAFTR9f6ySA_37daTuUt";
 
 const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-
-const lomba = document.getElementById("lomba");
-const tim = document.getElementById("tim");
-const pesan = document.getElementById("pesan");
-const tombol = document.getElementById("kirim");
+const $ = id => document.getElementById(id);
 
 const aturan = {
-  "Free Fire": {inti:4, cadangan:1},
-  "Mobile Legend": {inti:5, cadangan:1},
-  "Futsal": {inti:5, cadangan:5}
+  "Free Fire": 4,
+  "Mobile Legend": 5,
+  "Futsal": 5
 };
 
-lomba.addEventListener("change", () => {
-  tim.innerHTML = "";
-  const pilihan = aturan[lomba.value];
-  if (!pilihan) return;
+let jumlahCadangan = 0;
 
-  tim.innerHTML = `
-    <label>Nama Tim</label>
-    <input id="namaTim" required maxlength="100" placeholder="Nama tim">
+function buatInputAnggota(container, nomor, peran) {
+  const row = document.createElement("div");
+  row.className = "member-row";
 
-    <div class="member">
-      <h4>Anggota Inti (${pilihan.inti} orang)</h4>
-      ${buatAnggota("Inti", pilihan.inti)}
-    </div>
+  const nama = document.createElement("input");
+  nama.placeholder = peran + " " + nomor + " - Nama";
+  nama.maxLength = 100;
+  nama.required = true;
+  nama.dataset.memberName = "true";
+  nama.dataset.peran = peran;
 
-    <div class="member">
-      <h4>Anggota Cadangan (${pilihan.cadangan} orang)</h4>
-      ${buatAnggota("Cadangan", pilihan.cadangan)}
-    </div>
-  `;
-});
+  const kelas = document.createElement("input");
+  kelas.placeholder = "Kelas";
+  kelas.maxLength = 30;
+  kelas.required = true;
+  kelas.dataset.memberClass = "true";
 
-function buatAnggota(peran, jumlah) {
-  let html = "";
-  for (let i=1; i<=jumlah; i++) {
-    html += `
-      <label>${peran} ${i} - Nama</label>
-      <input class="anggota-nama" data-peran="${peran}" required maxlength="100" placeholder="Nama anggota">
-
-      <label>${peran} ${i} - Kelas</label>
-      <input class="anggota-kelas" required maxlength="30" placeholder="Kelas anggota">
-    `;
-  }
-  return html;
+  row.append(nama, kelas);
+  container.appendChild(row);
 }
+
+function tambahCadangan() {
+  jumlahCadangan++;
+
+  const row = document.createElement("div");
+  row.className = "reserve-row";
+
+  const nama = document.createElement("input");
+  nama.placeholder = "Nama cadangan " + jumlahCadangan;
+  nama.maxLength = 100;
+  nama.dataset.reserveName = "true";
+
+  const kelas = document.createElement("input");
+  kelas.placeholder = "Kelas";
+  kelas.maxLength = 30;
+  kelas.dataset.reserveClass = "true";
+
+  const hapus = document.createElement("button");
+  hapus.type = "button";
+  hapus.className = "remove-btn";
+  hapus.textContent = "×";
+  hapus.setAttribute("aria-label", "Hapus cadangan");
+
+  hapus.addEventListener("click", () => row.remove());
+
+  row.append(nama, kelas, hapus);
+  $("anggotaCadangan").appendChild(row);
+}
+
+$("tambahCadangan").addEventListener("click", tambahCadangan);
+
+$("lomba").addEventListener("change", () => {
+  const pilihan = $("lomba").value;
+  const jumlah = aturan[pilihan];
+
+  $("pesan").textContent = "";
+  $("anggotaInti").replaceChildren();
+  $("anggotaCadangan").replaceChildren();
+  jumlahCadangan = 0;
+
+  $("formTim").hidden = !jumlah;
+  $("formIndividu").hidden = Boolean(jumlah);
+
+  $("namaTim").required = Boolean(jumlah);
+  $("namaKapten").required = Boolean(jumlah);
+  $("kelasKapten").required = Boolean(jumlah);
+  $("namaIndividu").required = !jumlah && Boolean(pilihan);
+  $("kelasIndividu").required = !jumlah && Boolean(pilihan);
+
+  if (jumlah) {
+    $("infoInti").textContent =
+      "Wajib " + jumlah + " orang termasuk kapten. Isi " +
+      (jumlah - 1) + " anggota lainnya di bawah.";
+
+    for (let i = 1; i < jumlah; i++) {
+      buatInputAnggota($("anggotaInti"), i, "Inti");
+    }
+  }
+});
 
 function suaraSukses() {
   try {
     const audio = new AudioContext();
     const oscillator = audio.createOscillator();
     const gain = audio.createGain();
+
     oscillator.connect(gain);
     gain.connect(audio.destination);
     oscillator.frequency.value = 880;
-    gain.gain.value = 0.08;
+    gain.gain.value = 0.07;
     oscillator.start();
-    oscillator.stop(audio.currentTime + 0.18);
+    oscillator.stop(audio.currentTime + 0.2);
   } catch(e) {}
 }
 
-document.getElementById("formPendaftaran").addEventListener("submit", async (e) => {
-  e.preventDefault();
-  pesan.textContent = "";
+$("formPendaftaran").addEventListener("submit", async event => {
+  event.preventDefault();
+
+  const tombol = $("kirim");
+  const pesan = $("pesan");
+
   tombol.disabled = true;
-  tombol.textContent = "Mengirim...";
+  tombol.textContent = "MENGIRIM...";
+  pesan.textContent = "";
 
   try {
-    const nama = document.getElementById("nama").value.trim();
-    const kelas = document.getElementById("kelas").value.trim();
-    const whatsapp = document.getElementById("whatsapp").value.trim();
-    const pilihan = lomba.value;
+    const pilihan = $("lomba").value;
+    const whatsapp = $("whatsapp").value.trim();
 
     if (!/^(\+62|62|0)[0-9]{8,15}$/.test(whatsapp)) {
       throw new Error("Nomor WhatsApp tidak valid.");
     }
 
+    let nama, kelas, namaTim = null;
     const anggota = [];
-    document.querySelectorAll(".anggota-nama").forEach((input, index) => {
-      anggota.push({
-        nama: input.value.trim(),
-        kelas: document.querySelectorAll(".anggota-kelas")[index].value.trim(),
-        peran: input.dataset.peran
-      });
-    });
 
-    const namaTim = document.getElementById("namaTim")?.value.trim() || null;
+    if (aturan[pilihan]) {
+      namaTim = $("namaTim").value.trim();
+      nama = $("namaKapten").value.trim();
+      kelas = $("kelasKapten").value.trim();
+
+      if (!namaTim || !nama || !kelas) {
+        throw new Error("Data tim dan kapten wajib diisi.");
+      }
+
+      // Kapten dihitung sebagai anggota inti
+      anggota.push({
+        nama: nama,
+        kelas: kelas,
+        peran: "Inti"
+      });
+
+      document.querySelectorAll("#anggotaInti .member-row")
+        .forEach(row => {
+          anggota.push({
+            nama: row.querySelector("[data-member-name]").value.trim(),
+            kelas: row.querySelector("[data-member-class]").value.trim(),
+            peran: "Inti"
+          });
+        });
+
+      // Cadangan boleh kosong atau bebas jumlahnya
+      document.querySelectorAll("#anggotaCadangan .reserve-row")
+        .forEach(row => {
+          const namaCadangan = row.querySelector("[data-reserve-name]").value.trim();
+          const kelasCadangan = row.querySelector("[data-reserve-class]").value.trim();
+
+          if (!namaCadangan && !kelasCadangan) return;
+
+          if (!namaCadangan || !kelasCadangan) {
+            throw new Error("Lengkapi nama dan kelas setiap anggota cadangan.");
+          }
+
+          anggota.push({
+            nama: namaCadangan,
+            kelas: kelasCadangan,
+            peran: "Cadangan"
+          });
+        });
+
+    } else {
+      nama = $("namaIndividu").value.trim();
+      kelas = $("kelasIndividu").value.trim();
+
+      if (!nama || !kelas) {
+        throw new Error("Nama dan kelas peserta wajib diisi.");
+      }
+    }
 
     const {data, error} = await db.rpc("submit_registration", {
       p_nama: nama,
@@ -193,59 +718,89 @@ document.getElementById("formPendaftaran").addEventListener("submit", async (e) 
     if (error) throw error;
 
     suaraSukses();
-    pesan.innerHTML = `
-      <div class="success">
-        <span>✓</span>
-        <strong>Pesan Anda telah terkirim</strong>
-        <p>Kode pendaftaran: <b></b></p>
-      </div>
-    `;
-    pesan.querySelector("b").textContent = data.kode_pendaftaran;
-    e.target.reset();
-    tim.innerHTML = "";
+
+    const kotak = document.createElement("div");
+    kotak.className = "success";
+
+    const centang = document.createElement("div");
+    centang.className = "check";
+    centang.textContent = "✓";
+
+    const judul = document.createElement("strong");
+    judul.textContent = "Pendaftaran Berhasil!";
+
+    const keterangan = document.createElement("p");
+    keterangan.textContent = "Pesan Anda telah terkirim.";
+
+    const kode = document.createElement("p");
+    kode.textContent = "Kode pendaftaran: " + data.kode_pendaftaran;
+
+    kotak.append(centang, judul, keterangan, kode);
+    pesan.replaceChildren(kotak);
+
+    $("formPendaftaran").reset();
+    $("formTim").hidden = true;
+    $("formIndividu").hidden = true;
+    $("anggotaInti").replaceChildren();
+    $("anggotaCadangan").replaceChildren();
+    jumlahCadangan = 0;
 
   } catch(error) {
-    const errorBox = document.createElement("div");
-    errorBox.style.cssText = "background:#fee2e2;color:#991b1b;padding:12px;border-radius:10px";
-    errorBox.textContent = error.message || "Pendaftaran gagal. Silakan coba lagi.";
-    pesan.replaceChildren(errorBox);
+    const kotak = document.createElement("div");
+    kotak.style.cssText =
+      "background:#fee2e2;color:#991b1b;padding:13px;border-radius:10px";
+    kotak.textContent = error.message || "Pendaftaran gagal. Coba lagi.";
+    pesan.replaceChildren(kotak);
   } finally {
     tombol.disabled = false;
-    tombol.textContent = "KIRIM PENDAFTARAN";
+    tombol.textContent = "KIRIM PENDAFTARAN →";
   }
 });
 
+// Hitung mundur menggunakan waktu WITA
 function hitungMundur() {
   const sekarang = Date.now();
   const buka = new Date("2026-12-07T00:00:00+08:00").getTime();
   const tutup = new Date("2026-12-11T21:00:00+08:00").getTime();
 
-  let target, judul;
+  let target;
+  let judul;
 
   if (sekarang < buka) {
     target = buka;
-    judul = "Pendaftaran dibuka dalam";
+    judul = "MENUJU PEMBUKAAN";
   } else if (sekarang < tutup) {
     target = tutup;
-    judul = "Pendaftaran ditutup dalam";
+    judul = "MENUJU PENUTUPAN";
   } else {
-    document.getElementById("countdown").textContent = "Pendaftaran telah ditutup";
-    tombol.disabled = true;
+    $("countdown").innerHTML =
+      '<div style="grid-column:1/-1;color:white">PENDAFTARAN TELAH DITUTUP</div>';
+    $("kirim").disabled = true;
     return;
   }
 
-  const sisa = target - sekarang;
-  const hari = Math.floor(sisa / 86400000);
-  const jam = Math.floor(sisa % 86400000 / 3600000);
-  const menit = Math.floor(sisa % 3600000 / 60000);
-  const detik = Math.floor(sisa % 60000 / 1000);
+  const sisa = Math.max(0, target - sekarang);
+  const nilai = [
+    Math.floor(sisa / 86400000),
+    Math.floor(sisa % 86400000 / 3600000),
+    Math.floor(sisa % 3600000 / 60000),
+    Math.floor(sisa % 60000 / 1000)
+  ];
 
-  document.getElementById("countdown").textContent =
-    `${judul}: ${hari} hari ${jam} jam ${menit} menit ${detik} detik`;
+  $("countdown").innerHTML = `
+    <div class="time-box"><strong>${nilai[0]}</strong><small>HARI</small></div>
+    <div class="time-box"><strong>${nilai[1]}</strong><small>JAM</small></div>
+    <div class="time-box"><strong>${nilai[2]}</strong><small>MENIT</small></div>
+    <div class="time-box"><strong>${nilai[3]}</strong><small>DETIK</small></div>
+  `;
+
+  $("countdown").setAttribute("aria-label", judul);
 }
 
 hitungMundur();
 setInterval(hitungMundur, 1000);
 </script>
+
 </body>
 </html>
+    
