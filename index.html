@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pendaftaran Class Meeting</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; padding: 24px 14px;
+      font-family: Arial, sans-serif;
+      background: #eef4ff; color: #172554;
+    }
+    .container {
+      max-width: 520px; margin: 30px auto;
+      background: white; padding: 25px;
+      border-radius: 18px; box-shadow: 0 8px 30px #183b7020;
+    }
+    h1 { text-align: center; color: #1d4ed8; }
+    p { text-align: center; color: #64748b; }
+    label { display: block; margin: 15px 0 7px; font-weight: bold; }
+    input, select, button {
+      width: 100%; padding: 13px; border-radius: 9px;
+      border: 1px solid #cbd5e1; font-size: 15px;
+    }
+    button {
+      margin-top: 22px; background: #2563eb;
+      color: white; border: none; font-weight: bold;
+      cursor: pointer;
+    }
+    button:disabled { opacity: .6; }
+    #pesan { margin-top: 15px; text-align: center; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>CLASS MEETING</h1>
+    <p>Formulir Pendaftaran Perlombaan</p>
+
+    <form id="formPendaftaran">
+      <label>Nama peserta</label>
+      <input id="nama" required maxlength="100">
+
+      <label>Kelas</label>
+      <input id="kelas" required maxlength="30" placeholder="Contoh: X A">
+
+      <label>Nomor WhatsApp</label>
+      <input id="whatsapp" type="tel" required maxlength="20">
+
+      <label>Cabang lomba</label>
+      <select id="lomba" required>
+        <option value="">Pilih lomba</option>
+        <option>Free Fire</option>
+        <option>Mobile Legend</option>
+        <option>Efootball</option>
+        <option>Futsal</option>
+        <option>Design Poster</option>
+      </select>
+
+      <label>Nama tim (jika ada)</label>
+      <input id="nama_tim" maxlength="100" placeholder="Kosongkan jika individu">
+
+      <button id="tombol" type="submit">Kirim Pendaftaran</button>
+    </form>
+
+    <div id="pesan" role="status"></div>
+  </div>
+
+  <script>
+    const SUPABASE_URL = "https://gywuyzpbqsxzkobjisjl.supabase.co";
+    const SUPABASE_KEY = "sb_publishable_eI2fdbUXHnebLgTU1cY8A_RaH3Di7k";
+
+    const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+    document.getElementById("formPendaftaran").addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const tombol = document.getElementById("tombol");
+      const pesan = document.getElementById("pesan");
+      tombol.disabled = true;
+      pesan.textContent = "Mengirim pendaftaran...";
+
+      const data = {
+        nama: document.getElementById("nama").value.trim(),
+        kelas: document.getElementById("kelas").value.trim(),
+        whatsapp: document.getElementById("whatsapp").value.trim(),
+        lomba: document.getElementById("lomba").value,
+        nama_tim: document.getElementById("nama_tim").value.trim() || null
+      };
+
+      const { error } = await db.from("pendaftaran").insert([data]);
+
+      if (error) {
+        pesan.textContent = "Pendaftaran gagal. Silakan coba lagi.";
+        console.error(error);
+      } else {
+        pesan.textContent = "Pendaftaran berhasil dikirim!";
+        document.getElementById("formPendaftaran").reset();
+      }
+
+      tombol.disabled = false;
+    });
+  </script>
+</body>
+</html>
