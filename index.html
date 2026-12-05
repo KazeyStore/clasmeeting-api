@@ -160,6 +160,64 @@ main{
   font-size:12px;
   color:var(--muted);
 }
+
+/* PENGUMUMAN */
+.announcement-card{
+  background:white;
+  border:1px solid #e8edf7;
+  border-radius:17px;
+  padding:16px;
+  margin:12px 0;
+  box-shadow:0 5px 18px #152b5009;
+  border-left:4px solid #1768e8;
+}
+.announcement-card h3{
+  margin:0 0 8px;
+  font-size:16px;
+  color:#173b80;
+  overflow-wrap:anywhere;
+}
+.announcement-card p{
+  margin:0;
+  font-size:13px;
+  color:#53627c;
+  line-height:1.7;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+}
+.announcement-date{
+  display:block;
+  margin-top:12px;
+  font-size:10px;
+  color:#8995aa;
+}
+.announcement-empty{
+  background:#fff;
+  border:1px dashed #cbd8eb;
+  border-radius:14px;
+  padding:20px;
+  text-align:center;
+  color:#77849a;
+  font-size:12px;
+  line-height:1.6;
+}
+.refresh-btn{
+  border:0;
+  background:#eaf2ff;
+  color:#1756a7;
+  border-radius:9px;
+  padding:10px 13px;
+  font-weight:bold;
+  font-size:11px;
+  cursor:pointer;
+}
+.announcement-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  flex-wrap:wrap;
+}
 .competition-grid{
   display:grid;
   grid-template-columns:repeat(2,minmax(0,1fr));
@@ -376,7 +434,7 @@ footer strong{color:#55d7ff}
   <div class="logo-frame">
     <img src="https://cdn.phototourl.com/anon/2026-12-05-bac233d0-013e-4755-bbb5-a2371f60255e.png" alt="Logo 1">
     <img src="https://cdn.phototourl.com/anon/2026-12-05-f3213c3e-a632-4973-96fb-969e44540d69.png" alt="Logo 2">
-    <img src="https://cdn.phototourl.com/anon/2026-12-05-180e5d03-7f53-4c18-a13a-0383b1c04603.png">
+    <img src="https://cdn.phototourl.com/anon/2026-12-05-180e5d03-7f53-4c18-a13a-0383b1c04603.png" alt="Logo 3">
   </div>
   <div class="header-title">PENDAFTARAN LOMBA CLASS MEETING 2026</div>
   <div class="header-sub">OFFICIAL REGISTRATION WEBSITE</div>
@@ -387,7 +445,9 @@ footer strong{color:#55d7ff}
     <div class="eyebrow">SCHOOL SPORT & ESPORTS FESTIVAL</div>
     <h2>LET'S PLAY.<br><span>LET'S WIN.</span></h2>
     <p>Satukan semangat, tunjukkan kemampuan, raih kemenangan!</p>
-    <div class="hero-date">7 – 11 DESEMBER 2026 · 21.00 WITA</div>
+    <div class="hero-date">
+      PENDAFTARAN DIBUKA SEKARANG · TUTUP 11 DESEMBER 2026 · 21.00 WITA
+    </div>
 
     <div class="countdown" id="countdown">
       <div class="time-box"><strong>00</strong><small>HARI</small></div>
@@ -399,6 +459,22 @@ footer strong{color:#55d7ff}
 </section>
 
 <main>
+
+  <!-- PENGUMUMAN DARI ADMIN -->
+  <div class="section-heading">
+    <small>OFFICIAL INFORMATION</small>
+    <div class="announcement-top">
+      <h2>📢 Pengumuman</h2>
+      <button type="button" class="refresh-btn" id="refreshPengumuman">
+        ↻ Perbarui
+      </button>
+    </div>
+    <p>Informasi terbaru dari panitia Class Meeting 2026.</p>
+  </div>
+
+  <div id="daftarPengumuman">
+    <div class="announcement-empty">Memuat pengumuman...</div>
+  </div>
 
   <div class="section-heading">
     <small>THE COMPETITIONS</small>
@@ -537,6 +613,76 @@ const aturan = {
 
 let jumlahCadangan = 0;
 
+// MEMUAT PENGUMUMAN DARI ADMIN PANEL
+async function muatPengumuman() {
+  const wadah = $("daftarPengumuman");
+  const tombol = $("refreshPengumuman");
+
+  tombol.disabled = true;
+  tombol.textContent = "Memuat...";
+
+  try {
+    const { data, error } = await db
+      .from("pengumuman")
+      .select("id, judul, isi, created_at")
+      .order("created_at", { ascending: false });
+
+    if (error) throw error;
+
+    wadah.replaceChildren();
+
+    if (!data || data.length === 0) {
+      const kosong = document.createElement("div");
+      kosong.className = "announcement-empty";
+      kosong.textContent = "Belum ada pengumuman dari panitia.";
+      wadah.appendChild(kosong);
+      return;
+    }
+
+    data.forEach(item => {
+      const kartu = document.createElement("article");
+      kartu.className = "announcement-card";
+
+      const judul = document.createElement("h3");
+      judul.textContent = item.judul || "Pengumuman";
+
+      const isi = document.createElement("p");
+      isi.textContent = item.isi || "";
+
+      const tanggal = document.createElement("small");
+      tanggal.className = "announcement-date";
+
+      const waktu = new Date(item.created_at);
+      tanggal.textContent = "Dipublikasikan: " +
+        (isNaN(waktu.getTime())
+          ? "-"
+          : waktu.toLocaleString("id-ID", {
+              dateStyle: "long",
+              timeStyle: "short",
+              timeZone: "Asia/Makassar"
+            }) + " WITA");
+
+      kartu.append(judul, isi, tanggal);
+      wadah.appendChild(kartu);
+    });
+
+  } catch (error) {
+    const gagal = document.createElement("div");
+    gagal.className = "announcement-empty";
+    gagal.textContent =
+      "Pengumuman belum dapat dimuat. Periksa koneksi internet lalu tekan Perbarui.";
+    wadah.replaceChildren(gagal);
+    console.error("Gagal memuat pengumuman:", error);
+  } finally {
+    tombol.disabled = false;
+    tombol.textContent = "↻ Perbarui";
+  }
+}
+
+$("refreshPengumuman").addEventListener("click", muatPengumuman);
+muatPengumuman();
+
+// FORMULIR PENDAFTARAN
 function buatInputAnggota(container, nomor, peran) {
   const row = document.createElement("div");
   row.className = "member-row";
@@ -662,7 +808,6 @@ $("formPendaftaran").addEventListener("submit", async event => {
         throw new Error("Data tim dan kapten wajib diisi.");
       }
 
-      // Kapten dihitung sebagai anggota inti
       anggota.push({
         nama: nama,
         kelas: kelas,
@@ -678,7 +823,6 @@ $("formPendaftaran").addEventListener("submit", async event => {
           });
         });
 
-      // Cadangan boleh kosong atau bebas jumlahnya
       document.querySelectorAll("#anggotaCadangan .reserve-row")
         .forEach(row => {
           const namaCadangan = row.querySelector("[data-reserve-name]").value.trim();
@@ -757,10 +901,10 @@ $("formPendaftaran").addEventListener("submit", async event => {
   }
 });
 
-// Hitung mundur menggunakan waktu WITA
+// HITUNG MUNDUR WAKTU WITA
 function hitungMundur() {
   const sekarang = Date.now();
-  const buka = new Date("2026-12-07T00:00:00+08:00").getTime();
+  const buka = new Date("2026-12-06T00:00:00+08:00").getTime();
   const tutup = new Date("2026-12-11T21:00:00+08:00").getTime();
 
   let target;
@@ -776,6 +920,7 @@ function hitungMundur() {
     $("countdown").innerHTML =
       '<div style="grid-column:1/-1;color:white">PENDAFTARAN TELAH DITUTUP</div>';
     $("kirim").disabled = true;
+    $("kirim").textContent = "PENDAFTARAN DITUTUP";
     return;
   }
 
@@ -803,4 +948,3 @@ setInterval(hitungMundur, 1000);
 
 </body>
 </html>
-    
