@@ -1,106 +1,83 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Pendaftaran Class Meeting</title>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0; padding: 24px 14px;
-      font-family: Arial, sans-serif;
-      background: #eef4ff; color: #172554;
-    }
-    .container {
-      max-width: 520px; margin: 30px auto;
-      background: white; padding: 25px;
-      border-radius: 18px; box-shadow: 0 8px 30px #183b7020;
-    }
-    h1 { text-align: center; color: #1d4ed8; }
-    p { text-align: center; color: #64748b; }
-    label { display: block; margin: 15px 0 7px; font-weight: bold; }
-    input, select, button {
-      width: 100%; padding: 13px; border-radius: 9px;
-      border: 1px solid #cbd5e1; font-size: 15px;
-    }
-    button {
-      margin-top: 22px; background: #2563eb;
-      color: white; border: none; font-weight: bold;
-      cursor: pointer;
-    }
-    button:disabled { opacity: .6; }
-    #pesan { margin-top: 15px; text-align: center; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pendaftaran Class Meeting 2026</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f2f6ff;color:#172554;font-family:Arial,sans-serif}
+header{position:sticky;top:0;background:white;z-index:5;padding:12px;box-shadow:0 3px 12px #0001}
+.logos{display:flex;justify-content:center;gap:12px;border:1px solid #dbeafe;border-radius:15px;padding:8px;max-width:400px;margin:auto}
+.logos img{width:55px;height:55px;object-fit:contain}
+h1{text-align:center;font-size:18px;color:#17458f;margin:12px 0 5px}
+.sub{text-align:center;font-size:12px;color:#64748b}
+.hero{background:linear-gradient(120deg,#102e69,#1675e8);color:white;text-align:center;padding:25px 12px}
+.hero h2{margin:0}
+#countdown{display:inline-block;background:#ffffff20;padding:12px;border-radius:10px;font-size:13px}
+main{max-width:620px;margin:20px auto;padding:0 14px}
+.card{background:white;padding:20px;border-radius:16px;margin-bottom:16px;box-shadow:0 4px 16px #00000008}
+h3{color:#17458f;margin-top:0}
+label{display:block;font-weight:bold;font-size:13px;margin:14px 0 7px}
+input,select{width:100%;padding:13px;border:1px solid #dbe3ef;border-radius:9px;font-size:14px;background:white}
+.member{background:#f3f7ff;padding:12px;border-radius:12px;margin-top:12px}
+.member h4{margin:0 0 10px;color:#1d4ed8}
+button{width:100%;padding:15px;background:#1765d1;color:white;border:0;border-radius:10px;font-weight:bold;font-size:15px;margin-top:18px}
+button:disabled{opacity:.5}
+.note{font-size:12px;color:#64748b;line-height:1.6}
+#pesan{margin-top:12px;font-size:13px}
+footer{text-align:center;padding:20px;color:#64748b;font-size:12px}
+</style>
 </head>
 <body>
-  <div class="container">
-    <h1>CLASS MEETING</h1>
-    <p>Formulir Pendaftaran Perlombaan</p>
+<header>
+<div class="logos">
+<img src="https://placehold.co/100x100?text=LOGO+1" alt="Logo 1">
+<img src="https://placehold.co/100x100?text=LOGO+2" alt="Logo 2">
+<img src="https://placehold.co/100x100?text=LOGO+3" alt="Logo 3">
+</div>
+<h1>PENDAFTARAN LOMBA CLASS MEETING 2026</h1>
+<div class="sub">FORMULIR RESMI PESERTA</div>
+</header>
 
-    <form id="formPendaftaran">
-      <label>Nama peserta</label>
-      <input id="nama" required maxlength="100">
+<section class="hero">
+<h2>CLASS MEETING 2026</h2>
+<p>Tunjukkan kemampuan dan sportivitasmu!</p>
+<div id="countdown">Memuat jadwal...</div>
+</section>
 
-      <label>Kelas</label>
-      <input id="kelas" required maxlength="30" placeholder="Contoh: X A">
+<main>
+<div class="card">
+<h3>Formulir Pendaftaran</h3>
+<form id="formPendaftaran">
+<label>Nama Ketua / Peserta</label>
+<input id="nama" required maxlength="100" placeholder="Nama lengkap">
 
-      <label>Nomor WhatsApp</label>
-      <input id="whatsapp" type="tel" required maxlength="20">
+<label>Kelas</label>
+<input id="kelas" required maxlength="30" placeholder="Contoh: X IPA 1">
 
-      <label>Cabang lomba</label>
-      <select id="lomba" required>
-        <option value="">Pilih lomba</option>
-        <option>Free Fire</option>
-        <option>Mobile Legend</option>
-        <option>Efootball</option>
-        <option>Futsal</option>
-        <option>Design Poster</option>
-      </select>
+<label>Nomor WhatsApp</label>
+<input id="whatsapp" type="tel" required maxlength="20" placeholder="08xxxxxxxxxx">
 
-      <label>Nama tim (jika ada)</label>
-      <input id="nama_tim" maxlength="100" placeholder="Kosongkan jika individu">
+<label>Pilih Lomba</label>
+<select id="lomba" required>
+<option value="">-- Pilih lomba --</option>
+<option>Free Fire</option>
+<option>Mobile Legend</option>
+<option>Efootball</option>
+<option>Futsal</option>
+<option>Design Poster</option>
+</select>
 
-      <button id="tombol" type="submit">Kirim Pendaftaran</button>
-    </form>
-
-    <div id="pesan" role="status"></div>
-  </div>
-
-  <script>
-    const SUPABASE_URL = "https://gywuyzpbqsxzkobjisjl.supabase.co";
-    const SUPABASE_KEY = "sb_publishable_eI2fdbUXHnebLgTU1cY8A_RaH3Di7k";
-
-    const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-
-    document.getElementById("formPendaftaran").addEventListener("submit", async (e) => {
-      e.preventDefault();
-
-      const tombol = document.getElementById("tombol");
-      const pesan = document.getElementById("pesan");
-      tombol.disabled = true;
-      pesan.textContent = "Mengirim pendaftaran...";
-
-      const data = {
-        nama: document.getElementById("nama").value.trim(),
-        kelas: document.getElementById("kelas").value.trim(),
-        whatsapp: document.getElementById("whatsapp").value.trim(),
-        lomba: document.getElementById("lomba").value,
-        nama_tim: document.getElementById("nama_tim").value.trim() || null
-      };
-
-      const { error } = await db.from("pendaftaran").insert([data]);
-
-      if (error) {
-        pesan.textContent = "Pendaftaran gagal. Silakan coba lagi.";
-        console.error(error);
-      } else {
-        pesan.textContent = "Pendaftaran berhasil dikirim!";
-        document.getElementById("formPendaftaran").reset();
-      }
-
-      tombol.disabled = false;
-    });
-  </script>
+<div id="tim"></div>
+<p class="note">Pastikan seluruh data yang dimasukkan benar. Data WhatsApp hanya digunakan panitia untuk keperluan kegiatan.</p>
+<button id="kirim" type="submit">KIRIM PENDAFTARAN</button>
+<div id="pesan"></div>
+</form>
+</div>
+</main>
+<footer>CLASS MEETING 2026 · Panitia Pelaksana</footer>
 </body>
 </html>
