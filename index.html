@@ -9,427 +9,120 @@
 
 <style>
 :root{
-  --navy:#101a38;
-  --blue:#1768e8;
-  --cyan:#45d8ff;
-  --purple:#8255e9;
-  --green:#20b981;
-  --orange:#f59b38;
-  --white:#fff;
-  --muted:#71809a;
+  --navy:#101a38;--blue:#1768e8;--cyan:#45d8ff;
+  --purple:#8255e9;--green:#20b981;--orange:#f59b38;
+  --white:#fff;--muted:#71809a;
 }
 *{box-sizing:border-box}
-body{
-  margin:0;
-  font-family:Arial,sans-serif;
-  background:#f2f5fc;
-  color:#17233f;
-}
-header{
-  position:sticky;
-  top:0;
-  z-index:20;
-  background:#fff;
-  box-shadow:0 4px 20px #101a3812;
-  padding:12px 16px;
-}
-.logo-frame{
-  max-width:430px;
-  margin:auto;
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  gap:18px;
-  padding:9px;
-  border:1px solid #dce5f6;
-  border-radius:16px;
-  background:#f8faff;
-}
-.logo-frame img{
-  width:48px;
-  height:48px;
-  object-fit:contain;
-}
-.header-title{
-  text-align:center;
-  color:#183c83;
-  font-size:17px;
-  font-weight:900;
-  margin:11px 0 4px;
-}
-.header-sub{
-  text-align:center;
-  font-size:11px;
-  color:#8290a9;
-  letter-spacing:2px;
-}
-.hero{
-  position:relative;
-  overflow:hidden;
-  padding:38px 18px 32px;
-  text-align:center;
-  color:white;
-  background:
-    radial-gradient(circle at 10% 20%,#1768e8 0,transparent 32%),
-    radial-gradient(circle at 90% 80%,#7544d5 0,transparent 35%),
-    linear-gradient(135deg,#0c1531,#142b5d);
-}
-.hero:before,.hero:after{
-  content:"";
-  position:absolute;
-  width:180px;
-  height:180px;
-  border:1px solid #ffffff16;
-  transform:rotate(45deg);
-  border-radius:30px;
-}
+body{margin:0;font-family:Arial,sans-serif;background:#f2f5fc;color:#17233f}
+header{position:sticky;top:0;z-index:20;background:#fff;box-shadow:0 4px 20px #101a3812;padding:12px 16px}
+.logo-frame{max-width:430px;margin:auto;display:flex;justify-content:center;align-items:center;gap:18px;padding:9px;border:1px solid #dce5f6;border-radius:16px;background:#f8faff}
+.logo-frame img{width:48px;height:48px;object-fit:contain}
+.header-title{text-align:center;color:#183c83;font-size:17px;font-weight:900;margin:11px 0 4px}
+.header-sub{text-align:center;font-size:11px;color:#8290a9;letter-spacing:2px}
+.hero{position:relative;overflow:hidden;padding:38px 18px 32px;text-align:center;color:white;background:radial-gradient(circle at 10% 20%,#1768e8 0,transparent 32%),radial-gradient(circle at 90% 80%,#7544d5 0,transparent 35%),linear-gradient(135deg,#0c1531,#142b5d)}
+.hero:before,.hero:after{content:"";position:absolute;width:180px;height:180px;border:1px solid #ffffff16;transform:rotate(45deg);border-radius:30px}
 .hero:before{left:-110px;top:-100px}
 .hero:after{right:-110px;bottom:-110px}
 .hero-content{position:relative;z-index:1}
-.eyebrow{
-  display:inline-block;
-  padding:7px 13px;
-  border:1px solid #ffffff45;
-  border-radius:30px;
-  font-size:10px;
-  letter-spacing:2px;
-  color:#a8eaff;
-  font-weight:bold;
-}
-.hero h2{
-  font-size:clamp(30px,8vw,48px);
-  font-weight:1000;
-  margin:18px 0 5px;
-  line-height:1.05;
-}
+.eyebrow{display:inline-block;padding:7px 13px;border:1px solid #ffffff45;border-radius:30px;font-size:10px;letter-spacing:2px;color:#a8eaff;font-weight:bold}
+.hero h2{font-size:clamp(30px,8vw,48px);font-weight:1000;margin:18px 0 5px;line-height:1.05}
 .hero h2 span{color:var(--cyan)}
 .hero p{color:#d1ddf6;font-size:13px}
-.hero-date{
-  display:inline-block;
-  background:#ffffff15;
-  border:1px solid #ffffff30;
-  border-radius:12px;
-  padding:12px 18px;
-  margin-top:10px;
-  font-size:12px;
-}
-.countdown{
-  max-width:380px;
-  margin:22px auto 0;
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:8px;
-}
-.time-box{
-  padding:12px 4px;
-  background:#ffffff13;
-  border:1px solid #ffffff20;
-  border-radius:12px;
-}
-.time-box strong{
-  display:block;
-  font-size:24px;
-  color:white;
-}
-.time-box small{
-  color:#b7c9e8;
-  font-size:9px;
-  letter-spacing:1px;
-}
-main{
-  max-width:720px;
-  margin:25px auto;
-  padding:0 14px;
-}
-.section-heading{
-  margin:27px 0 14px;
-}
-.section-heading small{
-  color:var(--blue);
-  font-weight:bold;
-  letter-spacing:2px;
-  font-size:10px;
-}
-.section-heading h2{
-  margin:6px 0;
-  font-size:22px;
-  color:var(--navy);
-}
-.section-heading p{
-  margin:0;
-  font-size:12px;
-  color:var(--muted);
-}
-
-/* PENGUMUMAN */
-.announcement-card{
-  background:white;
-  border:1px solid #e8edf7;
-  border-radius:17px;
-  padding:16px;
-  margin:12px 0;
-  box-shadow:0 5px 18px #152b5009;
-  border-left:4px solid #1768e8;
-}
-.announcement-card h3{
-  margin:0 0 8px;
-  font-size:16px;
-  color:#173b80;
-  overflow-wrap:anywhere;
-}
-.announcement-card p{
-  margin:0;
-  font-size:13px;
-  color:#53627c;
-  line-height:1.7;
-  white-space:pre-wrap;
-  overflow-wrap:anywhere;
-}
-.announcement-date{
-  display:block;
-  margin-top:12px;
-  font-size:10px;
-  color:#8995aa;
-}
-.announcement-empty{
-  background:#fff;
-  border:1px dashed #cbd8eb;
-  border-radius:14px;
-  padding:20px;
-  text-align:center;
-  color:#77849a;
-  font-size:12px;
-  line-height:1.6;
-}
-.refresh-btn{
-  border:0;
-  background:#eaf2ff;
-  color:#1756a7;
-  border-radius:9px;
-  padding:10px 13px;
-  font-weight:bold;
-  font-size:11px;
-  cursor:pointer;
-}
-.announcement-top{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:10px;
-  flex-wrap:wrap;
-}
-.competition-grid{
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:11px;
-}
-.competition{
-  position:relative;
-  padding:16px 13px;
-  border-radius:16px;
-  color:white;
-  overflow:hidden;
-  min-height:110px;
-}
-.competition:after{
-  content:"";
-  position:absolute;
-  right:-22px;
-  bottom:-35px;
-  width:100px;
-  height:100px;
-  border:15px solid #ffffff17;
-  border-radius:50%;
-}
-.competition .number{
-  font-size:10px;
-  opacity:.8;
-  font-weight:bold;
-}
-.competition h3{
-  margin:11px 0 4px;
-  color:white;
-  font-size:16px;
-}
+.hero-date{display:inline-block;background:#ffffff15;border:1px solid #ffffff30;border-radius:12px;padding:12px 18px;margin-top:10px;font-size:12px}
+.countdown{max-width:380px;margin:22px auto 0;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.time-box{padding:12px 4px;background:#ffffff13;border:1px solid #ffffff20;border-radius:12px}
+.time-box strong{display:block;font-size:24px;color:white}
+.time-box small{color:#b7c9e8;font-size:9px;letter-spacing:1px}
+main{max-width:720px;margin:25px auto;padding:0 14px}
+.section-heading{margin:27px 0 14px}
+.section-heading small{color:var(--blue);font-weight:bold;letter-spacing:2px;font-size:10px}
+.section-heading h2{margin:6px 0;font-size:22px;color:var(--navy)}
+.section-heading p{margin:0;font-size:12px;color:var(--muted)}
+.announcement-card{background:white;border:1px solid #e8edf7;border-radius:17px;padding:16px;margin:12px 0;box-shadow:0 5px 18px #152b5009;border-left:4px solid #1768e8}
+.announcement-card h3{margin:0 0 8px;font-size:16px;color:#173b80;overflow-wrap:anywhere}
+.announcement-card p{margin:0;font-size:13px;color:#53627c;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere}
+.announcement-date{display:block;margin-top:12px;font-size:10px;color:#8995aa}
+.announcement-empty{background:#fff;border:1px dashed #cbd8eb;border-radius:14px;padding:20px;text-align:center;color:#77849a;font-size:12px;line-height:1.6}
+.refresh-btn{border:0;background:#eaf2ff;color:#1756a7;border-radius:9px;padding:10px 13px;font-weight:bold;font-size:11px;cursor:pointer}
+.announcement-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.competition-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.competition{position:relative;padding:16px 13px;border-radius:16px;color:white;overflow:hidden;min-height:110px}
+.competition:after{content:"";position:absolute;right:-22px;bottom:-35px;width:100px;height:100px;border:15px solid #ffffff17;border-radius:50%}
+.competition .number{font-size:10px;opacity:.8;font-weight:bold}
+.competition h3{margin:11px 0 4px;color:white;font-size:16px}
 .competition p{margin:0;font-size:10px;opacity:.85}
 .c1{background:linear-gradient(135deg,#1474e9,#1646a5)}
 .c2{background:linear-gradient(135deg,#8658e9,#4c36a6)}
 .c3{background:linear-gradient(135deg,#16a77a,#08785f)}
 .c4{background:linear-gradient(135deg,#f6a13e,#d56b20)}
-.c5{
-  background:linear-gradient(135deg,#0c9ab8,#1763b5);
-  grid-column:1/-1;
-}
-.card{
-  background:white;
-  border:1px solid #e8edf7;
-  border-radius:19px;
-  padding:20px;
-  box-shadow:0 8px 28px #152b5010;
-  margin-top:18px;
-}
-.card-title{
-  display:flex;
-  align-items:center;
-  gap:11px;
-  margin-bottom:17px;
-}
-.card-icon{
-  width:39px;
-  height:39px;
-  border-radius:12px;
-  display:grid;
-  place-items:center;
-  background:#eaf2ff;
-  color:#1768e8;
-  font-size:20px;
-}
+.c5{background:linear-gradient(135deg,#0c9ab8,#1763b5);grid-column:1/-1}
+.card{background:white;border:1px solid #e8edf7;border-radius:19px;padding:20px;box-shadow:0 8px 28px #152b5010;margin-top:18px}
+.card-title{display:flex;align-items:center;gap:11px;margin-bottom:17px}
+.card-icon{width:39px;height:39px;border-radius:12px;display:grid;place-items:center;background:#eaf2ff;color:#1768e8;font-size:20px}
 .card-title h3{margin:0;font-size:17px;color:var(--navy)}
 .card-title p{margin:4px 0 0;font-size:11px;color:var(--muted)}
-label{
-  display:block;
-  font-size:12px;
-  font-weight:bold;
-  margin:14px 0 7px;
-  color:#34415b;
-}
-input,select{
-  display:block;
-  width:100%;
-  min-width:0;
-  border:1px solid #dce4f0;
-  border-radius:10px;
-  background:#fbfcff;
-  padding:13px;
-  font-size:14px;
-  color:#17233f;
-}
-input:focus,select:focus{
-  outline:2px solid #a8c9ff;
-  border-color:#3982ee;
-  background:white;
-}
-.team-section{
-  margin-top:17px;
-  padding:15px;
-  background:#f5f8ff;
-  border:1px solid #e2eaff;
-  border-radius:14px;
-}
-.team-section h4{
-  margin:0 0 6px;
-  font-size:14px;
-  color:#1c4c9b;
-}
-.help{
-  font-size:11px;
-  color:#77849a;
-  line-height:1.5;
-  margin:5px 0 12px;
-}
-.member-row{
-  display:grid;
-  grid-template-columns:minmax(0,1fr) 105px;
-  gap:8px;
-  margin:9px 0;
-}
+label{display:block;font-size:12px;font-weight:bold;margin:14px 0 7px;color:#34415b}
+input,select{display:block;width:100%;min-width:0;border:1px solid #dce4f0;border-radius:10px;background:#fbfcff;padding:13px;font-size:14px;color:#17233f}
+input:focus,select:focus{outline:2px solid #a8c9ff;border-color:#3982ee;background:white}
+.team-section{margin-top:17px;padding:15px;background:#f5f8ff;border:1px solid #e2eaff;border-radius:14px}
+.team-section h4{margin:0 0 6px;font-size:14px;color:#1c4c9b}
+.help{font-size:11px;color:#77849a;line-height:1.5;margin:5px 0 12px}
+.member-row{display:grid;grid-template-columns:minmax(0,1fr) 105px;gap:8px;margin:9px 0}
 .member-row input{font-size:12px;padding:11px 9px}
-.reserve-row{
-  display:grid;
-  grid-template-columns:minmax(0,1fr) 95px 36px;
-  gap:6px;
-  margin:9px 0;
-}
+.reserve-row{display:grid;grid-template-columns:minmax(0,1fr) 95px 36px;gap:6px;margin:9px 0}
 .reserve-row input{font-size:12px;padding:11px 8px}
-.remove-btn{
-  border:0;
-  background:#ffe7e7;
-  color:#c33;
-  border-radius:8px;
-  font-size:17px;
-  cursor:pointer;
-}
-.add-btn{
-  width:100%;
-  padding:11px;
-  background:#e6efff;
-  color:#1756a7;
-  border:1px dashed #83aeea;
-  border-radius:9px;
-  font-weight:bold;
-  cursor:pointer;
-  margin-top:9px;
-}
-.main-btn{
-  width:100%;
-  border:0;
-  padding:16px;
-  border-radius:11px;
-  color:white;
-  background:linear-gradient(100deg,#1768e8,#784be2);
-  font-size:14px;
-  font-weight:900;
-  letter-spacing:.5px;
-  cursor:pointer;
-  margin-top:20px;
-  box-shadow:0 7px 18px #1768e833;
-}
+.remove-btn{border:0;background:#ffe7e7;color:#c33;border-radius:8px;font-size:17px;cursor:pointer}
+.add-btn{width:100%;padding:11px;background:#e6efff;color:#1756a7;border:1px dashed #83aeea;border-radius:9px;font-weight:bold;cursor:pointer;margin-top:9px}
+.main-btn{width:100%;border:0;padding:16px;border-radius:11px;color:white;background:linear-gradient(100deg,#1768e8,#784be2);font-size:14px;font-weight:900;letter-spacing:.5px;cursor:pointer;margin-top:20px;box-shadow:0 7px 18px #1768e833}
 .main-btn:disabled{opacity:.55;cursor:not-allowed}
-.notice{
-  padding:12px;
-  border-radius:10px;
-  background:#eff6ff;
-  color:#31558a;
-  font-size:11px;
-  line-height:1.6;
-  margin-top:14px;
-}
+.notice{padding:12px;border-radius:10px;background:#eff6ff;color:#31558a;font-size:11px;line-height:1.6;margin-top:14px}
 #pesan{margin-top:14px;font-size:13px;overflow-wrap:anywhere}
-.success{
-  text-align:center;
-  padding:20px;
-  background:#e9fbf2;
-  color:#11784e;
-  border-radius:14px;
-}
-.success .check{
-  width:65px;
-  height:65px;
-  border-radius:50%;
-  background:#c8f5dc;
-  display:grid;
-  place-items:center;
-  font-size:38px;
-  margin:0 auto 12px;
-  animation:pop .4s ease;
-}
-@keyframes pop{
-  from{transform:scale(.3);opacity:0}
-  to{transform:scale(1);opacity:1}
-}
-footer{
-  margin-top:35px;
-  background:#101a38;
-  color:#c5d2ed;
-  padding:25px 15px;
-  text-align:center;
-  font-size:11px;
-  line-height:1.8;
-}
+.success{text-align:center;padding:20px;background:#e9fbf2;color:#11784e;border-radius:14px}
+.success .check{width:65px;height:65px;border-radius:50%;background:#c8f5dc;display:grid;place-items:center;font-size:38px;margin:0 auto 12px;animation:pop .4s ease}
+@keyframes pop{from{transform:scale(.3);opacity:0}to{transform:scale(1);opacity:1}}
+footer{margin-top:35px;background:#101a38;color:#c5d2ed;padding:25px 15px;text-align:center;font-size:11px;line-height:1.8}
 footer strong{color:#55d7ff}
+
+/* TAMPILAN KUOTA */
+.slot-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.slot-card{background:white;border:1px solid #e5ebf5;border-radius:13px;padding:13px}
+.slot-card h3{font-size:13px;margin:0 0 9px;color:#173b80}
+.slot-numbers{display:flex;justify-content:space-between;gap:5px;font-size:10px;color:#71809a}
+.slot-numbers strong{display:block;color:#17233f;font-size:17px;margin-top:4px}
+.slot-progress{height:7px;background:#e9eef7;border-radius:20px;overflow:hidden;margin-top:10px}
+.slot-progress span{display:block;height:100%;background:linear-gradient(90deg,#1768e8,#20b981);border-radius:20px}
+.slot-full-label{display:inline-block;background:#ffe5e8;color:#bd2639;padding:5px 8px;border-radius:20px;font-size:9px;font-weight:bold;margin-top:8px}
+.slot-open-label{display:inline-block;background:#dcf8e9;color:#16834e;padding:5px 8px;border-radius:20px;font-size:9px;font-weight:bold;margin-top:8px}
+.slot-closed-label{display:inline-block;background:#edf0f6;color:#58657b;padding:5px 8px;border-radius:20px;font-size:9px;font-weight:bold;margin-top:8px}
+.slot-info{font-size:11px;color:#71809a;margin-top:12px;line-height:1.6}
+.selected-slot{display:none;margin-top:12px;padding:12px;border-radius:10px;background:#eff6ff;color:#31558a;font-size:12px;line-height:1.6}
+.selected-slot.full{background:#fff0f0;color:#a52d3a}
+.selected-slot.open{background:#e9fbf2;color:#11784e}
+
+/* MODAL SLOT FULL */
+.full-overlay{position:fixed;inset:0;z-index:9999;background:#101a38c9;display:none;align-items:center;justify-content:center;padding:22px}
+.full-overlay.show{display:flex}
+.full-dialog{width:100%;max-width:340px;background:white;border-radius:23px;padding:30px 22px;text-align:center;box-shadow:0 20px 70px #0005;animation:fullPop .45s cubic-bezier(.2,.9,.3,1.3) both}
+.full-cross{width:88px;height:88px;margin:0 auto 17px;border-radius:50%;display:grid;place-items:center;background:#ffe7e9;color:#df3045;font-size:56px;font-weight:900;animation:crossIn .55s ease both}
+.full-title{font-size:27px;font-weight:1000;color:#d62940;letter-spacing:1px;margin:0}
+.full-desc{font-size:12px;line-height:1.6;color:#71809a;margin:10px 0 20px}
+.full-close{border:0;border-radius:10px;background:#d92e43;color:white;padding:13px 28px;font-weight:bold;width:100%;cursor:pointer}
+@keyframes fullPop{from{opacity:0;transform:translateY(35px) scale(.8)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes crossIn{0%{transform:scale(0) rotate(-90deg);opacity:0}70%{transform:scale(1.2) rotate(10deg)}100%{transform:scale(1) rotate(0);opacity:1}}
 @media(max-width:420px){
-  .competition-grid{gap:8px}
-  .competition{padding:13px 10px}
-  .competition h3{font-size:14px}
-  .member-row{grid-template-columns:minmax(0,1fr) 88px}
-  .reserve-row{grid-template-columns:minmax(0,1fr) 82px 32px}
-  .card{padding:16px}
+ .competition-grid{gap:8px}
+ .competition{padding:13px 10px}
+ .competition h3{font-size:14px}
+ .member-row{grid-template-columns:minmax(0,1fr) 88px}
+ .reserve-row{grid-template-columns:minmax(0,1fr) 82px 32px}
+ .card{padding:16px}
+ .slot-grid{grid-template-columns:1fr}
 }
 </style>
 </head>
 
 <body>
-
 <header>
   <div class="logo-frame">
     <img src="https://cdn.phototourl.com/anon/2026-12-05-bac233d0-013e-4755-bbb5-a2371f60255e.png" alt="Logo 1">
@@ -445,10 +138,7 @@ footer strong{color:#55d7ff}
     <div class="eyebrow">SCHOOL SPORT & ESPORTS FESTIVAL</div>
     <h2>LET'S PLAY.<br><span>LET'S WIN.</span></h2>
     <p>Satukan semangat, tunjukkan kemampuan, raih kemenangan!</p>
-    <div class="hero-date">
-      PENDAFTARAN DIBUKA SEKARANG · TUTUP 11 DESEMBER 2026 · 21.00 WITA
-    </div>
-
+    <div class="hero-date">PENDAFTARAN DIBUKA SEKARANG · TUTUP 11 DESEMBER 2026 · 21.00 WITA</div>
     <div class="countdown" id="countdown">
       <div class="time-box"><strong>00</strong><small>HARI</small></div>
       <div class="time-box"><strong>00</strong><small>JAM</small></div>
@@ -459,55 +149,44 @@ footer strong{color:#55d7ff}
 </section>
 
 <main>
-
-  <!-- PENGUMUMAN DARI ADMIN -->
   <div class="section-heading">
     <small>OFFICIAL INFORMATION</small>
     <div class="announcement-top">
       <h2>📢 Pengumuman</h2>
-      <button type="button" class="refresh-btn" id="refreshPengumuman">
-        ↻ Perbarui
-      </button>
+      <button type="button" class="refresh-btn" id="refreshPengumuman">↻ Perbarui</button>
     </div>
     <p>Informasi terbaru dari panitia Class Meeting 2026.</p>
   </div>
-
-  <div id="daftarPengumuman">
-    <div class="announcement-empty">Memuat pengumuman...</div>
-  </div>
+  <div id="daftarPengumuman"><div class="announcement-empty">Memuat pengumuman...</div></div>
 
   <div class="section-heading">
     <small>THE COMPETITIONS</small>
     <h2>Cabang Perlombaan</h2>
     <p>Pilih kompetisi favoritmu dan daftarkan tim terbaikmu.</p>
   </div>
-
   <div class="competition-grid">
-    <div class="competition c1">
-      <div class="number">01 / ESPORTS</div>
-      <h3>FREE FIRE</h3>
-      <p>Battle Royale Competition</p>
+    <div class="competition c1"><div class="number">01 / ESPORTS</div><h3>FREE FIRE</h3><p>Battle Royale Competition</p></div>
+    <div class="competition c2"><div class="number">02 / ESPORTS</div><h3>MOBILE LEGEND</h3><p>MOBA Competition</p></div>
+    <div class="competition c3"><div class="number">03 / GAMING</div><h3>EFOOTBALL</h3><p>Football Gaming</p></div>
+    <div class="competition c4"><div class="number">04 / SPORTS</div><h3>FUTSAL</h3><p>Football Competition</p></div>
+    <div class="competition c5"><div class="number">05 / CREATIVITY</div><h3>DESIGN POSTER</h3><p>Creative Design Competition</p></div>
+  </div>
+
+  <!-- INFORMASI KUOTA OTOMATIS -->
+  <div class="section-heading">
+    <small>LIVE REGISTRATION CAPACITY</small>
+    <h2>🎟️ Informasi Slot Lomba</h2>
+    <p>Periksa jumlah slot yang masih tersedia sebelum mendaftar.</p>
+  </div>
+  <div class="card">
+    <div class="announcement-top">
+      <strong style="font-size:14px">Status Kuota Perlombaan</strong>
+      <button type="button" class="refresh-btn" id="refreshSlots">↻ Perbarui</button>
     </div>
-    <div class="competition c2">
-      <div class="number">02 / ESPORTS</div>
-      <h3>MOBILE LEGEND</h3>
-      <p>MOBA Competition</p>
+    <div id="slotList" class="slot-grid">
+      <div class="announcement-empty">Memuat informasi slot...</div>
     </div>
-    <div class="competition c3">
-      <div class="number">03 / GAMING</div>
-      <h3>EFOOTBALL</h3>
-      <p>Football Gaming</p>
-    </div>
-    <div class="competition c4">
-      <div class="number">04 / SPORTS</div>
-      <h3>FUTSAL</h3>
-      <p>Football Competition</p>
-    </div>
-    <div class="competition c5">
-      <div class="number">05 / CREATIVITY</div>
-      <h3>DESIGN POSTER</h3>
-      <p>Creative Design Competition</p>
-    </div>
+    <div class="slot-info">Informasi slot diperbarui secara berkala. Slot yang dihapus oleh panitia akan tersedia kembali.</div>
   </div>
 
   <div class="section-heading">
@@ -519,14 +198,10 @@ footer strong{color:#55d7ff}
   <div class="card">
     <div class="card-title">
       <div class="card-icon">✦</div>
-      <div>
-        <h3>Data Pendaftaran</h3>
-        <p>Informasi peserta dan tim</p>
-      </div>
+      <div><h3>Data Pendaftaran</h3><p>Informasi peserta dan tim</p></div>
     </div>
 
     <form id="formPendaftaran">
-
       <label>Pilih Cabang Lomba</label>
       <select id="lomba" required>
         <option value="">-- Pilih perlombaan --</option>
@@ -537,10 +212,11 @@ footer strong{color:#55d7ff}
         <option>Design Poster</option>
       </select>
 
+      <div id="selectedSlotInfo" class="selected-slot"></div>
+
       <div id="formIndividu" hidden>
         <label>Nama Lengkap Peserta</label>
         <input id="namaIndividu" maxlength="100" placeholder="Masukkan nama peserta">
-
         <label>Kelas</label>
         <input id="kelasIndividu" maxlength="30" placeholder="Contoh: X IPA 1">
       </div>
@@ -548,45 +224,30 @@ footer strong{color:#55d7ff}
       <div id="formTim" hidden>
         <div class="team-section">
           <h4>✦ Identitas Tim</h4>
-
           <label>Nama Tim</label>
           <input id="namaTim" maxlength="100" placeholder="Masukkan nama tim">
-
           <label>Nama Kapten Tim</label>
           <input id="namaKapten" maxlength="100" placeholder="Nama lengkap kapten">
-
           <label>Kelas Kapten</label>
           <input id="kelasKapten" maxlength="30" placeholder="Kelas kapten">
         </div>
-
         <div class="team-section">
           <h4>✦ Anggota Inti</h4>
           <p class="help" id="infoInti"></p>
           <div id="anggotaInti"></div>
         </div>
-
         <div class="team-section">
           <h4>✦ Anggota Cadangan</h4>
           <p class="help">Tidak wajib. Tambahkan anggota cadangan jika ada.</p>
           <div id="anggotaCadangan"></div>
-          <button type="button" class="add-btn" id="tambahCadangan">
-            + Tambah Cadangan
-          </button>
+          <button type="button" class="add-btn" id="tambahCadangan">+ Tambah Cadangan</button>
         </div>
       </div>
 
       <label>Nomor WhatsApp</label>
-      <input id="whatsapp" type="tel" required maxlength="20"
-        placeholder="Contoh: 08xxxxxxxxxx">
-
-      <div class="notice">
-        Pastikan data sudah benar sebelum dikirim. Nomor WhatsApp hanya digunakan panitia untuk keperluan kegiatan.
-      </div>
-
-      <button class="main-btn" id="kirim" type="submit">
-        KIRIM PENDAFTARAN →
-      </button>
-
+      <input id="whatsapp" type="tel" required maxlength="20" placeholder="Contoh: 08xxxxxxxxxx">
+      <div class="notice">Pastikan data sudah benar sebelum dikirim. Nomor WhatsApp hanya digunakan panitia untuk keperluan kegiatan.</div>
+      <button class="main-btn" id="kirim" type="submit">KIRIM PENDAFTARAN →</button>
       <div id="pesan" aria-live="polite"></div>
     </form>
   </div>
@@ -598,10 +259,19 @@ footer strong{color:#55d7ff}
   Together in Competition, United in Spirit.
 </footer>
 
+<!-- MODAL SLOT FULL -->
+<div class="full-overlay" id="slotFullModal" role="alertdialog" aria-modal="true" aria-labelledby="slotFullTitle">
+  <div class="full-dialog">
+    <div class="full-cross">×</div>
+    <h2 class="full-title" id="slotFullTitle">SLOT FULL!</h2>
+    <p class="full-desc">Mohon maaf, slot perlombaan ini sudah penuh.</p>
+    <button type="button" class="full-close" id="closeFullModal">TUTUP</button>
+  </div>
+</div>
+
 <script>
 const SUPABASE_URL = "https://vgvqunaouxvconyjprez.supabase.co";
 const SUPABASE_KEY = "sb_publishable_NwYxCjAPQ4rTAFTR9f6ySA_37daTuUt";
-
 const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 const $ = id => document.getElementById(id);
 
@@ -612,339 +282,463 @@ const aturan = {
 };
 
 let jumlahCadangan = 0;
+let dataSlots = [];
+let audioContext = null;
 
-// MEMUAT PENGUMUMAN DARI ADMIN PANEL
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, c => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  }[c]));
+}
+
+// SUARA TETOT
+function siapkanAudio() {
+  try {
+    if (!audioContext) {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (AudioCtx) audioContext = new AudioCtx();
+    }
+    if (audioContext && audioContext.state === "suspended") {
+      audioContext.resume();
+    }
+  } catch (e) {
+    console.warn("Audio tidak tersedia:", e);
+  }
+}
+
+function bunyiTetot() {
+  try {
+    siapkanAudio();
+    if (!audioContext) return;
+
+    const mulai = audioContext.currentTime;
+    [650, 420].forEach((frekuensi, index) => {
+      const oscillator = audioContext.createOscillator();
+      const gain = audioContext.createGain();
+      const awal = mulai + index * 0.19;
+
+      oscillator.type = "square";
+      oscillator.frequency.setValueAtTime(frekuensi, awal);
+      gain.gain.setValueAtTime(0.0001, awal);
+      gain.gain.exponentialRampToValueAtTime(0.12, awal + 0.02);
+      gain.gain.setValueAtTime(0.12, awal + 0.11);
+      gain.gain.exponentialRampToValueAtTime(0.0001, awal + 0.16);
+
+      oscillator.connect(gain);
+      gain.connect(audioContext.destination);
+      oscillator.start(awal);
+      oscillator.stop(awal + 0.17);
+    });
+  } catch (e) {
+    console.warn("Suara tidak dapat diputar:", e);
+  }
+}
+
+function tampilSlotFull() {
+  $("slotFullModal").classList.add("show");
+  bunyiTetot();
+}
+
+$("closeFullModal").addEventListener("click", () => {
+  $("slotFullModal").classList.remove("show");
+});
+
+$("slotFullModal").addEventListener("click", e => {
+  if (e.target === $("slotFullModal")) {
+    $("slotFullModal").classList.remove("show");
+  }
+});
+
+// MEMUAT PENGUMUMAN
 async function muatPengumuman() {
   const wadah = $("daftarPengumuman");
   const tombol = $("refreshPengumuman");
-
   tombol.disabled = true;
   tombol.textContent = "Memuat...";
 
   try {
-    const { data, error } = await db
-      .from("pengumuman")
+    const {data,error} = await db.from("pengumuman")
       .select("id, judul, isi, created_at")
-      .order("created_at", { ascending: false });
-
-    if (error) throw error;
+      .order("created_at",{ascending:false});
+    if(error) throw error;
 
     wadah.replaceChildren();
-
-    if (!data || data.length === 0) {
-      const kosong = document.createElement("div");
-      kosong.className = "announcement-empty";
-      kosong.textContent = "Belum ada pengumuman dari panitia.";
+    if(!data || data.length===0) {
+      const kosong=document.createElement("div");
+      kosong.className="announcement-empty";
+      kosong.textContent="Belum ada pengumuman dari panitia.";
       wadah.appendChild(kosong);
       return;
     }
 
-    data.forEach(item => {
-      const kartu = document.createElement("article");
-      kartu.className = "announcement-card";
-
-      const judul = document.createElement("h3");
-      judul.textContent = item.judul || "Pengumuman";
-
-      const isi = document.createElement("p");
-      isi.textContent = item.isi || "";
-
-      const tanggal = document.createElement("small");
-      tanggal.className = "announcement-date";
-
-      const waktu = new Date(item.created_at);
-      tanggal.textContent = "Dipublikasikan: " +
-        (isNaN(waktu.getTime())
-          ? "-"
-          : waktu.toLocaleString("id-ID", {
-              dateStyle: "long",
-              timeStyle: "short",
-              timeZone: "Asia/Makassar"
-            }) + " WITA");
-
-      kartu.append(judul, isi, tanggal);
+    data.forEach(item=>{
+      const kartu=document.createElement("article");
+      kartu.className="announcement-card";
+      const judul=document.createElement("h3");
+      judul.textContent=item.judul||"Pengumuman";
+      const isi=document.createElement("p");
+      isi.textContent=item.isi||"";
+      const tanggal=document.createElement("small");
+      tanggal.className="announcement-date";
+      const waktu=new Date(item.created_at);
+      tanggal.textContent="Dipublikasikan: "+
+        (isNaN(waktu.getTime())?"-":waktu.toLocaleString("id-ID",{
+          dateStyle:"long",timeStyle:"short",timeZone:"Asia/Makassar"
+        })+" WITA");
+      kartu.append(judul,isi,tanggal);
       wadah.appendChild(kartu);
     });
-
-  } catch (error) {
-    const gagal = document.createElement("div");
-    gagal.className = "announcement-empty";
-    gagal.textContent =
-      "Pengumuman belum dapat dimuat. Periksa koneksi internet lalu tekan Perbarui.";
+  } catch(error) {
+    const gagal=document.createElement("div");
+    gagal.className="announcement-empty";
+    gagal.textContent="Pengumuman belum dapat dimuat. Periksa koneksi internet lalu tekan Perbarui.";
     wadah.replaceChildren(gagal);
-    console.error("Gagal memuat pengumuman:", error);
+    console.error(error);
   } finally {
-    tombol.disabled = false;
-    tombol.textContent = "↻ Perbarui";
+    tombol.disabled=false;
+    tombol.textContent="↻ Perbarui";
+  }
+}
+$("refreshPengumuman").addEventListener("click",muatPengumuman);
+muatPengumuman();
+
+// MEMUAT KUOTA DARI SUPABASE
+async function muatSlots() {
+  const wadah=$("slotList");
+  const tombol=$("refreshSlots");
+  tombol.disabled=true;
+  tombol.textContent="Memuat...";
+
+  try {
+    const {data,error}=await db.rpc("get_competition_slots");
+    if(error) throw error;
+    dataSlots=data||[];
+    renderSlots();
+    perbaruiInfoSlotPilihan();
+  } catch(error) {
+    console.error("Gagal mengambil kuota:",error);
+    wadah.innerHTML='<div class="announcement-empty" style="grid-column:1/-1">Informasi kuota belum dapat dimuat. Silakan coba perbarui.</div>';
+  } finally {
+    tombol.disabled=false;
+    tombol.textContent="↻ Perbarui";
   }
 }
 
-$("refreshPengumuman").addEventListener("click", muatPengumuman);
-muatPengumuman();
+function renderSlots() {
+  const wadah=$("slotList");
+  if(!dataSlots.length) {
+    wadah.innerHTML='<div class="announcement-empty" style="grid-column:1/-1">Belum ada pengaturan kuota dari panitia.</div>';
+    return;
+  }
 
-// FORMULIR PENDAFTARAN
-function buatInputAnggota(container, nomor, peran) {
-  const row = document.createElement("div");
-  row.className = "member-row";
+  wadah.innerHTML=dataSlots.map(item=>{
+    const kuota=Math.max(0,Number(item.kuota)||0);
+    const terpakai=Math.max(0,Number(item.terpakai)||0);
+    const tersisa=Math.max(0,Number(item.tersisa)||0);
+    const penuh=tersisa<=0;
+    const persen=kuota>0?Math.min(100,(terpakai/kuota)*100):100;
 
-  const nama = document.createElement("input");
-  nama.placeholder = peran + " " + nomor + " - Nama";
-  nama.maxLength = 100;
-  nama.required = true;
-  nama.dataset.memberName = "true";
-  nama.dataset.peran = peran;
+    let status;
+    if(!item.aktif) status='<span class="slot-closed-label">PENDAFTARAN DITUTUP</span>';
+    else if(penuh) status='<span class="slot-full-label">SLOT FULL!</span>';
+    else status='<span class="slot-open-label">SLOT TERSEDIA</span>';
 
-  const kelas = document.createElement("input");
-  kelas.placeholder = "Kelas";
-  kelas.maxLength = 30;
-  kelas.required = true;
-  kelas.dataset.memberClass = "true";
+    return `
+      <div class="slot-card">
+        <h3>${escapeHTML(item.lomba)}</h3>
+        <div class="slot-numbers">
+          <div>Terpakai<strong>${terpakai}</strong></div>
+          <div>Tersisa<strong>${tersisa}</strong></div>
+          <div>Total<strong>${kuota}</strong></div>
+        </div>
+        <div class="slot-progress"><span style="width:${persen}%"></span></div>
+        ${status}
+      </div>`;
+  }).join("");
+}
 
-  row.append(nama, kelas);
+function perbaruiInfoSlotPilihan() {
+  const pilihan=$("lomba").value;
+  const info=$("selectedSlotInfo");
+  const tombol=$("kirim");
+  const item=dataSlots.find(x=>x.lomba===pilihan);
+
+  if(!pilihan || !item) {
+    info.style.display="none";
+    return;
+  }
+
+  info.style.display="block";
+  const tersisa=Math.max(0,Number(item.tersisa)||0);
+
+  if(!item.aktif) {
+    info.className="selected-slot full";
+    info.textContent="Pendaftaran untuk lomba ini sedang ditutup oleh panitia.";
+    tombol.disabled=true;
+  } else if(tersisa<=0) {
+    info.className="selected-slot full";
+    info.textContent="SLOT FULL! Kuota perlombaan ini sudah habis.";
+    tombol.disabled=true;
+  } else {
+    info.className="selected-slot open";
+    info.textContent="Slot tersedia: "+tersisa+" dari "+item.kuota+".";
+    tombol.disabled=false;
+  }
+}
+
+$("refreshSlots").addEventListener("click",muatSlots);
+muatSlots();
+
+// FORMULIR
+function buatInputAnggota(container,nomor,peran) {
+  const row=document.createElement("div");
+  row.className="member-row";
+
+  const nama=document.createElement("input");
+  nama.placeholder=peran+" "+nomor+" - Nama";
+  nama.maxLength=100;
+  nama.required=true;
+  nama.dataset.memberName="true";
+  nama.dataset.peran=peran;
+
+  const kelas=document.createElement("input");
+  kelas.placeholder="Kelas";
+  kelas.maxLength=30;
+  kelas.required=true;
+  kelas.dataset.memberClass="true";
+
+  row.append(nama,kelas);
   container.appendChild(row);
 }
 
 function tambahCadangan() {
   jumlahCadangan++;
+  const row=document.createElement("div");
+  row.className="reserve-row";
 
-  const row = document.createElement("div");
-  row.className = "reserve-row";
+  const nama=document.createElement("input");
+  nama.placeholder="Nama cadangan "+jumlahCadangan;
+  nama.maxLength=100;
+  nama.dataset.reserveName="true";
 
-  const nama = document.createElement("input");
-  nama.placeholder = "Nama cadangan " + jumlahCadangan;
-  nama.maxLength = 100;
-  nama.dataset.reserveName = "true";
+  const kelas=document.createElement("input");
+  kelas.placeholder="Kelas";
+  kelas.maxLength=30;
+  kelas.dataset.reserveClass="true";
 
-  const kelas = document.createElement("input");
-  kelas.placeholder = "Kelas";
-  kelas.maxLength = 30;
-  kelas.dataset.reserveClass = "true";
+  const hapus=document.createElement("button");
+  hapus.type="button";
+  hapus.className="remove-btn";
+  hapus.textContent="×";
+  hapus.setAttribute("aria-label","Hapus cadangan");
+  hapus.addEventListener("click",()=>row.remove());
 
-  const hapus = document.createElement("button");
-  hapus.type = "button";
-  hapus.className = "remove-btn";
-  hapus.textContent = "×";
-  hapus.setAttribute("aria-label", "Hapus cadangan");
-
-  hapus.addEventListener("click", () => row.remove());
-
-  row.append(nama, kelas, hapus);
+  row.append(nama,kelas,hapus);
   $("anggotaCadangan").appendChild(row);
 }
+$("tambahCadangan").addEventListener("click",tambahCadangan);
 
-$("tambahCadangan").addEventListener("click", tambahCadangan);
+$("lomba").addEventListener("change",()=>{
+  const pilihan=$("lomba").value;
+  const jumlah=aturan[pilihan];
 
-$("lomba").addEventListener("change", () => {
-  const pilihan = $("lomba").value;
-  const jumlah = aturan[pilihan];
-
-  $("pesan").textContent = "";
+  $("pesan").textContent="";
   $("anggotaInti").replaceChildren();
   $("anggotaCadangan").replaceChildren();
-  jumlahCadangan = 0;
+  jumlahCadangan=0;
 
-  $("formTim").hidden = !jumlah;
-  $("formIndividu").hidden = Boolean(jumlah);
+  $("formTim").hidden=!jumlah;
+  $("formIndividu").hidden=Boolean(jumlah);
+  $("namaTim").required=Boolean(jumlah);
+  $("namaKapten").required=Boolean(jumlah);
+  $("kelasKapten").required=Boolean(jumlah);
+  $("namaIndividu").required=!jumlah&&Boolean(pilihan);
+  $("kelasIndividu").required=!jumlah&&Boolean(pilihan);
 
-  $("namaTim").required = Boolean(jumlah);
-  $("namaKapten").required = Boolean(jumlah);
-  $("kelasKapten").required = Boolean(jumlah);
-  $("namaIndividu").required = !jumlah && Boolean(pilihan);
-  $("kelasIndividu").required = !jumlah && Boolean(pilihan);
-
-  if (jumlah) {
-    $("infoInti").textContent =
-      "Wajib " + jumlah + " orang termasuk kapten. Isi " +
-      (jumlah - 1) + " anggota lainnya di bawah.";
-
-    for (let i = 1; i < jumlah; i++) {
-      buatInputAnggota($("anggotaInti"), i, "Inti");
-    }
+  if(jumlah) {
+    $("infoInti").textContent="Wajib "+jumlah+" orang termasuk kapten. Isi "+(jumlah-1)+" anggota lainnya di bawah.";
+    for(let i=1;i<jumlah;i++) buatInputAnggota($("anggotaInti"),i,"Inti");
   }
+
+  perbaruiInfoSlotPilihan();
 });
 
-function suaraSukses() {
-  try {
-    const audio = new AudioContext();
-    const oscillator = audio.createOscillator();
-    const gain = audio.createGain();
-
-    oscillator.connect(gain);
-    gain.connect(audio.destination);
-    oscillator.frequency.value = 880;
-    gain.gain.value = 0.07;
-    oscillator.start();
-    oscillator.stop(audio.currentTime + 0.2);
-  } catch(e) {}
-}
-
-$("formPendaftaran").addEventListener("submit", async event => {
+// SUBMIT PENDAFTARAN
+$("formPendaftaran").addEventListener("submit",async event=>{
   event.preventDefault();
+  siapkanAudio();
 
-  const tombol = $("kirim");
-  const pesan = $("pesan");
+  const tombol=$("kirim");
+  const pesan=$("pesan");
+  const pilihan=$("lomba").value;
 
-  tombol.disabled = true;
-  tombol.textContent = "MENGIRIM...";
-  pesan.textContent = "";
+  // Periksa status kuota terbaru sebelum mengirim.
+  tombol.disabled=true;
+  tombol.textContent="MEMERIKSA SLOT...";
+  pesan.textContent="";
 
   try {
-    const pilihan = $("lomba").value;
-    const whatsapp = $("whatsapp").value.trim();
+    const {data:slotData,error:slotError}=await db.rpc("get_competition_slots");
+    if(slotError) throw slotError;
 
-    if (!/^(\+62|62|0)[0-9]{8,15}$/.test(whatsapp)) {
+    dataSlots=slotData||[];
+    renderSlots();
+
+    const slot=dataSlots.find(x=>x.lomba===pilihan);
+    if(!slot) throw new Error("Informasi kuota lomba belum tersedia. Hubungi panitia.");
+
+    if(!slot.aktif) {
+      perbaruiInfoSlotPilihan();
+      throw new Error("Pendaftaran lomba ini sedang ditutup oleh panitia.");
+    }
+
+    if(Number(slot.tersisa)<=0) {
+      perbaruiInfoSlotPilihan();
+      tampilSlotFull();
+      return;
+    }
+
+    const whatsapp=$("whatsapp").value.trim();
+    if(!/^(\+62|62|0)[0-9]{8,15}$/.test(whatsapp)) {
       throw new Error("Nomor WhatsApp tidak valid.");
     }
 
-    let nama, kelas, namaTim = null;
-    const anggota = [];
+    let nama,kelas,namaTim=null;
+    const anggota=[];
 
-    if (aturan[pilihan]) {
-      namaTim = $("namaTim").value.trim();
-      nama = $("namaKapten").value.trim();
-      kelas = $("kelasKapten").value.trim();
+    if(aturan[pilihan]) {
+      namaTim=$("namaTim").value.trim();
+      nama=$("namaKapten").value.trim();
+      kelas=$("kelasKapten").value.trim();
 
-      if (!namaTim || !nama || !kelas) {
-        throw new Error("Data tim dan kapten wajib diisi.");
-      }
+      if(!namaTim||!nama||!kelas) throw new Error("Data tim dan kapten wajib diisi.");
 
-      anggota.push({
-        nama: nama,
-        kelas: kelas,
-        peran: "Inti"
+      anggota.push({nama,kelas,peran:"Inti"});
+
+      document.querySelectorAll("#anggotaInti .member-row").forEach(row=>{
+        anggota.push({
+          nama:row.querySelector("[data-member-name]").value.trim(),
+          kelas:row.querySelector("[data-member-class]").value.trim(),
+          peran:"Inti"
+        });
       });
 
-      document.querySelectorAll("#anggotaInti .member-row")
-        .forEach(row => {
-          anggota.push({
-            nama: row.querySelector("[data-member-name]").value.trim(),
-            kelas: row.querySelector("[data-member-class]").value.trim(),
-            peran: "Inti"
-          });
-        });
-
-      document.querySelectorAll("#anggotaCadangan .reserve-row")
-        .forEach(row => {
-          const namaCadangan = row.querySelector("[data-reserve-name]").value.trim();
-          const kelasCadangan = row.querySelector("[data-reserve-class]").value.trim();
-
-          if (!namaCadangan && !kelasCadangan) return;
-
-          if (!namaCadangan || !kelasCadangan) {
-            throw new Error("Lengkapi nama dan kelas setiap anggota cadangan.");
-          }
-
-          anggota.push({
-            nama: namaCadangan,
-            kelas: kelasCadangan,
-            peran: "Cadangan"
-          });
-        });
-
+      document.querySelectorAll("#anggotaCadangan .reserve-row").forEach(row=>{
+        const namaCadangan=row.querySelector("[data-reserve-name]").value.trim();
+        const kelasCadangan=row.querySelector("[data-reserve-class]").value.trim();
+        if(!namaCadangan&&!kelasCadangan) return;
+        if(!namaCadangan||!kelasCadangan) throw new Error("Lengkapi nama dan kelas setiap anggota cadangan.");
+        anggota.push({nama:namaCadangan,kelas:kelasCadangan,peran:"Cadangan"});
+      });
     } else {
-      nama = $("namaIndividu").value.trim();
-      kelas = $("kelasIndividu").value.trim();
-
-      if (!nama || !kelas) {
-        throw new Error("Nama dan kelas peserta wajib diisi.");
-      }
+      nama=$("namaIndividu").value.trim();
+      kelas=$("kelasIndividu").value.trim();
+      if(!nama||!kelas) throw new Error("Nama dan kelas peserta wajib diisi.");
     }
 
-    const {data, error} = await db.rpc("submit_registration", {
-      p_nama: nama,
-      p_kelas: kelas,
-      p_whatsapp: whatsapp,
-      p_lomba: pilihan,
-      p_nama_tim: namaTim,
-      p_anggota: anggota
+    tombol.textContent="MENGIRIM PENDAFTARAN...";
+
+    const {data,error}=await db.rpc("submit_registration",{
+      p_nama:nama,
+      p_kelas:kelas,
+      p_whatsapp:whatsapp,
+      p_lomba:pilihan,
+      p_nama_tim:namaTim,
+      p_anggota:anggota
     });
 
-    if (error) throw error;
+    if(error) {
+      const errorText=String(error.message||"").toLowerCase();
+      if(errorText.includes("kuota")||errorText.includes("full")||errorText.includes("penuh")) {
+        await muatSlots();
+        tampilSlotFull();
+        return;
+      }
+      throw error;
+    }
 
-    suaraSukses();
+    const kotak=document.createElement("div");
+    kotak.className="success";
 
-    const kotak = document.createElement("div");
-    kotak.className = "success";
+    const centang=document.createElement("div");
+    centang.className="check";
+    centang.textContent="✓";
 
-    const centang = document.createElement("div");
-    centang.className = "check";
-    centang.textContent = "✓";
+    const judul=document.createElement("strong");
+    judul.textContent="Pendaftaran Berhasil!";
 
-    const judul = document.createElement("strong");
-    judul.textContent = "Pendaftaran Berhasil!";
+    const keterangan=document.createElement("p");
+    keterangan.textContent="Pesan Anda telah terkirim.";
 
-    const keterangan = document.createElement("p");
-    keterangan.textContent = "Pesan Anda telah terkirim.";
+    const kode=document.createElement("p");
+    kode.textContent="Kode pendaftaran: "+(data?.kode_pendaftaran||"-");
 
-    const kode = document.createElement("p");
-    kode.textContent = "Kode pendaftaran: " + data.kode_pendaftaran;
-
-    kotak.append(centang, judul, keterangan, kode);
+    kotak.append(centang,judul,keterangan,kode);
     pesan.replaceChildren(kotak);
 
     $("formPendaftaran").reset();
-    $("formTim").hidden = true;
-    $("formIndividu").hidden = true;
+    $("formTim").hidden=true;
+    $("formIndividu").hidden=true;
     $("anggotaInti").replaceChildren();
     $("anggotaCadangan").replaceChildren();
-    jumlahCadangan = 0;
+    $("selectedSlotInfo").style.display="none";
+    jumlahCadangan=0;
+
+    await muatSlots();
 
   } catch(error) {
-    const kotak = document.createElement("div");
-    kotak.style.cssText =
-      "background:#fee2e2;color:#991b1b;padding:13px;border-radius:10px";
-    kotak.textContent = error.message || "Pendaftaran gagal. Coba lagi.";
+    const kotak=document.createElement("div");
+    kotak.style.cssText="background:#fee2e2;color:#991b1b;padding:13px;border-radius:10px";
+    kotak.textContent=error.message||"Pendaftaran gagal. Coba lagi.";
     pesan.replaceChildren(kotak);
   } finally {
-    tombol.disabled = false;
-    tombol.textContent = "KIRIM PENDAFTARAN →";
+    tombol.textContent="KIRIM PENDAFTARAN →";
+    perbaruiInfoSlotPilihan();
   }
 });
 
-// HITUNG MUNDUR WAKTU WITA
+// HITUNG MUNDUR WITA
 function hitungMundur() {
-  const sekarang = Date.now();
-  const buka = new Date("2026-12-06T00:00:00+08:00").getTime();
-  const tutup = new Date("2026-12-11T21:00:00+08:00").getTime();
+  const sekarang=Date.now();
+  const buka=new Date("2026-12-06T00:00:00+08:00").getTime();
+  const tutup=new Date("2026-12-11T21:00:00+08:00").getTime();
 
   let target;
   let judul;
 
-  if (sekarang < buka) {
-    target = buka;
-    judul = "MENUJU PEMBUKAAN";
-  } else if (sekarang < tutup) {
-    target = tutup;
-    judul = "MENUJU PENUTUPAN";
+  if(sekarang<buka) {
+    target=buka;
+    judul="MENUJU PEMBUKAAN";
+  } else if(sekarang<tutup) {
+    target=tutup;
+    judul="MENUJU PENUTUPAN";
   } else {
-    $("countdown").innerHTML =
-      '<div style="grid-column:1/-1;color:white">PENDAFTARAN TELAH DITUTUP</div>';
-    $("kirim").disabled = true;
-    $("kirim").textContent = "PENDAFTARAN DITUTUP";
+    $("countdown").innerHTML='<div style="grid-column:1/-1;color:white">PENDAFTARAN TELAH DITUTUP</div>';
+    $("kirim").disabled=true;
+    $("kirim").textContent="PENDAFTARAN DITUTUP";
     return;
   }
 
-  const sisa = Math.max(0, target - sekarang);
-  const nilai = [
-    Math.floor(sisa / 86400000),
-    Math.floor(sisa % 86400000 / 3600000),
-    Math.floor(sisa % 3600000 / 60000),
-    Math.floor(sisa % 60000 / 1000)
+  const sisa=Math.max(0,target-sekarang);
+  const nilai=[
+    Math.floor(sisa/86400000),
+    Math.floor(sisa%86400000/3600000),
+    Math.floor(sisa%3600000/60000),
+    Math.floor(sisa%60000/1000)
   ];
 
-  $("countdown").innerHTML = `
+  $("countdown").innerHTML=`
     <div class="time-box"><strong>${nilai[0]}</strong><small>HARI</small></div>
     <div class="time-box"><strong>${nilai[1]}</strong><small>JAM</small></div>
     <div class="time-box"><strong>${nilai[2]}</strong><small>MENIT</small></div>
-    <div class="time-box"><strong>${nilai[3]}</strong><small>DETIK</small></div>
-  `;
-
-  $("countdown").setAttribute("aria-label", judul);
+    <div class="time-box"><strong>${nilai[3]}</strong><small>DETIK</small></div>`;
+  $("countdown").setAttribute("aria-label",judul);
 }
-
 hitungMundur();
-setInterval(hitungMundur, 1000);
-</script>
+setInterval(hitungMundur,1000);
 
+// PERBARUI INFORMASI KUOTA SECARA BERKALA
+setInterval(muatSlots,15000);
+</script>
 </body>
 </html>
