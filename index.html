@@ -57,6 +57,7 @@ main{max-width:720px;margin:25px auto;padding:0 14px}
 .c3{background:linear-gradient(135deg,#16a77a,#08785f)}
 .c4{background:linear-gradient(135deg,#f6a13e,#d56b20)}
 .c5{background:linear-gradient(135deg,#0c9ab8,#1763b5);grid-column:1/-1}
+.c6{background:linear-gradient(135deg,#e34c75,#a52355);grid-column:1/-1}
 .card{background:white;border:1px solid #e8edf7;border-radius:19px;padding:20px;box-shadow:0 8px 28px #152b5010;margin-top:18px}
 .card-title{display:flex;align-items:center;gap:11px;margin-bottom:17px}
 .card-icon{width:39px;height:39px;border-radius:12px;display:grid;place-items:center;background:#eaf2ff;color:#1768e8;font-size:20px}
@@ -83,8 +84,6 @@ input:focus,select:focus{outline:2px solid #a8c9ff;border-color:#3982ee;backgrou
 @keyframes pop{from{transform:scale(.3);opacity:0}to{transform:scale(1);opacity:1}}
 footer{margin-top:35px;background:#101a38;color:#c5d2ed;padding:25px 15px;text-align:center;font-size:11px;line-height:1.8}
 footer strong{color:#55d7ff}
-
-/* TAMPILAN KUOTA */
 .slot-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
 .slot-card{background:white;border:1px solid #e5ebf5;border-radius:13px;padding:13px}
 .slot-card h3{font-size:13px;margin:0 0 9px;color:#173b80}
@@ -99,8 +98,6 @@ footer strong{color:#55d7ff}
 .selected-slot{display:none;margin-top:12px;padding:12px;border-radius:10px;background:#eff6ff;color:#31558a;font-size:12px;line-height:1.6}
 .selected-slot.full{background:#fff0f0;color:#a52d3a}
 .selected-slot.open{background:#e9fbf2;color:#11784e}
-
-/* MODAL SLOT FULL */
 .full-overlay{position:fixed;inset:0;z-index:9999;background:#101a38c9;display:none;align-items:center;justify-content:center;padding:22px}
 .full-overlay.show{display:flex}
 .full-dialog{width:100%;max-width:340px;background:white;border-radius:23px;padding:30px 22px;text-align:center;box-shadow:0 20px 70px #0005;animation:fullPop .45s cubic-bezier(.2,.9,.3,1.3) both}
@@ -170,9 +167,9 @@ footer strong{color:#55d7ff}
     <div class="competition c3"><div class="number">03 / GAMING</div><h3>EFOOTBALL</h3><p>Football Gaming</p></div>
     <div class="competition c4"><div class="number">04 / SPORTS</div><h3>FUTSAL</h3><p>Football Competition</p></div>
     <div class="competition c5"><div class="number">05 / CREATIVITY</div><h3>DESIGN POSTER</h3><p>Creative Design Competition</p></div>
+    <div class="competition c6"><div class="number">06 / SPORTS</div><h3>BADMINTON</h3><p>Ganda Putra · Ganda Putri · Ganda Campuran</p></div>
   </div>
 
-  <!-- INFORMASI KUOTA OTOMATIS -->
   <div class="section-heading">
     <small>LIVE REGISTRATION CAPACITY</small>
     <h2>🎟️ Informasi Slot Lomba</h2>
@@ -210,9 +207,20 @@ footer strong{color:#55d7ff}
         <option>Efootball</option>
         <option>Futsal</option>
         <option>Design Poster</option>
+        <option>Badminton</option>
       </select>
 
       <div id="selectedSlotInfo" class="selected-slot"></div>
+
+      <div id="formKategori" hidden>
+        <label>Kategori Badminton</label>
+        <select id="kategoriBadminton">
+          <option value="">-- Pilih kategori --</option>
+          <option value="Ganda Putra">Ganda Putra</option>
+          <option value="Ganda Putri">Ganda Putri</option>
+          <option value="Ganda Campuran">Ganda Campuran</option>
+        </select>
+      </div>
 
       <div id="formIndividu" hidden>
         <label>Nama Lengkap Peserta</label>
@@ -236,7 +244,7 @@ footer strong{color:#55d7ff}
           <p class="help" id="infoInti"></p>
           <div id="anggotaInti"></div>
         </div>
-        <div class="team-section">
+        <div class="team-section" id="cadanganSection">
           <h4>✦ Anggota Cadangan</h4>
           <p class="help">Tidak wajib. Tambahkan anggota cadangan jika ada.</p>
           <div id="anggotaCadangan"></div>
@@ -259,7 +267,6 @@ footer strong{color:#55d7ff}
   Together in Competition, United in Spirit.
 </footer>
 
-<!-- MODAL SLOT FULL -->
 <div class="full-overlay" id="slotFullModal" role="alertdialog" aria-modal="true" aria-labelledby="slotFullTitle">
   <div class="full-dialog">
     <div class="full-cross">×</div>
@@ -278,7 +285,8 @@ const $ = id => document.getElementById(id);
 const aturan = {
   "Free Fire": 4,
   "Mobile Legend": 5,
-  "Futsal": 5
+  "Futsal": 5,
+  "Badminton": 2
 };
 
 let jumlahCadangan = 0;
@@ -291,7 +299,6 @@ function escapeHTML(value) {
   }[c]));
 }
 
-// SUARA TETOT
 function siapkanAudio() {
   try {
     if (!audioContext) {
@@ -349,7 +356,7 @@ $("slotFullModal").addEventListener("click", e => {
   }
 });
 
-// MEMUAT PENGUMUMAN
+// PENGUMUMAN
 async function muatPengumuman() {
   const wadah = $("daftarPengumuman");
   const tombol = $("refreshPengumuman");
@@ -402,7 +409,7 @@ async function muatPengumuman() {
 $("refreshPengumuman").addEventListener("click",muatPengumuman);
 muatPengumuman();
 
-// MEMUAT KUOTA DARI SUPABASE
+// KUOTA
 async function muatSlots() {
   const wadah=$("slotList");
   const tombol=$("refreshSlots");
@@ -439,9 +446,13 @@ function renderSlots() {
     const persen=kuota>0?Math.min(100,(terpakai/kuota)*100):100;
 
     let status;
-    if(!item.aktif) status='<span class="slot-closed-label">PENDAFTARAN DITUTUP</span>';
-    else if(penuh) status='<span class="slot-full-label">SLOT FULL!</span>';
-    else status='<span class="slot-open-label">SLOT TERSEDIA</span>';
+    if(!item.aktif || !item.pendaftaran_dibuka) {
+      status='<span class="slot-closed-label">PENDAFTARAN DITUTUP</span>';
+    } else if(penuh) {
+      status='<span class="slot-full-label">SLOT FULL!</span>';
+    } else {
+      status='<span class="slot-open-label">SLOT TERSEDIA</span>';
+    }
 
     return `
       <div class="slot-card">
@@ -465,13 +476,14 @@ function perbaruiInfoSlotPilihan() {
 
   if(!pilihan || !item) {
     info.style.display="none";
+    tombol.disabled=false;
     return;
   }
 
   info.style.display="block";
   const tersisa=Math.max(0,Number(item.tersisa)||0);
 
-  if(!item.aktif) {
+  if(!item.aktif || !item.pendaftaran_dibuka) {
     info.className="selected-slot full";
     info.textContent="Pendaftaran untuk lomba ini sedang ditutup oleh panitia.";
     tombol.disabled=true;
@@ -489,7 +501,7 @@ function perbaruiInfoSlotPilihan() {
 $("refreshSlots").addEventListener("click",muatSlots);
 muatSlots();
 
-// FORMULIR
+// FORMULIR ANGGOTA
 function buatInputAnggota(container,nomor,peran) {
   const row=document.createElement("div");
   row.className="member-row";
@@ -538,9 +550,11 @@ function tambahCadangan() {
 }
 $("tambahCadangan").addEventListener("click",tambahCadangan);
 
+// GANTI FORM SESUAI LOMBA
 $("lomba").addEventListener("change",()=>{
   const pilihan=$("lomba").value;
   const jumlah=aturan[pilihan];
+  const badminton=pilihan==="Badminton";
 
   $("pesan").textContent="";
   $("anggotaInti").replaceChildren();
@@ -549,15 +563,25 @@ $("lomba").addEventListener("change",()=>{
 
   $("formTim").hidden=!jumlah;
   $("formIndividu").hidden=Boolean(jumlah);
+  $("formKategori").hidden=!badminton;
+
+  $("kategoriBadminton").required=badminton;
   $("namaTim").required=Boolean(jumlah);
   $("namaKapten").required=Boolean(jumlah);
   $("kelasKapten").required=Boolean(jumlah);
   $("namaIndividu").required=!jumlah&&Boolean(pilihan);
   $("kelasIndividu").required=!jumlah&&Boolean(pilihan);
 
+  $("cadanganSection").hidden=badminton;
+
   if(jumlah) {
-    $("infoInti").textContent="Wajib "+jumlah+" orang termasuk kapten. Isi "+(jumlah-1)+" anggota lainnya di bawah.";
-    for(let i=1;i<jumlah;i++) buatInputAnggota($("anggotaInti"),i,"Inti");
+    $("infoInti").textContent=
+      "Wajib "+jumlah+" orang termasuk kapten. Isi "+
+      (jumlah-1)+" anggota lainnya di bawah.";
+
+    for(let i=1;i<jumlah;i++) {
+      buatInputAnggota($("anggotaInti"),i,"Inti");
+    }
   }
 
   perbaruiInfoSlotPilihan();
@@ -572,7 +596,6 @@ $("formPendaftaran").addEventListener("submit",async event=>{
   const pesan=$("pesan");
   const pilihan=$("lomba").value;
 
-  // Periksa status kuota terbaru sebelum mengirim.
   tombol.disabled=true;
   tombol.textContent="MEMERIKSA SLOT...";
   pesan.textContent="";
@@ -587,7 +610,7 @@ $("formPendaftaran").addEventListener("submit",async event=>{
     const slot=dataSlots.find(x=>x.lomba===pilihan);
     if(!slot) throw new Error("Informasi kuota lomba belum tersedia. Hubungi panitia.");
 
-    if(!slot.aktif) {
+    if(!slot.aktif || !slot.pendaftaran_dibuka) {
       perbaruiInfoSlotPilihan();
       throw new Error("Pendaftaran lomba ini sedang ditutup oleh panitia.");
     }
@@ -605,13 +628,22 @@ $("formPendaftaran").addEventListener("submit",async event=>{
 
     let nama,kelas,namaTim=null;
     const anggota=[];
+    const kategori=pilihan==="Badminton"
+      ? $("kategoriBadminton").value
+      : null;
+
+    if(pilihan==="Badminton" && !kategori) {
+      throw new Error("Silakan pilih kategori Badminton.");
+    }
 
     if(aturan[pilihan]) {
       namaTim=$("namaTim").value.trim();
       nama=$("namaKapten").value.trim();
       kelas=$("kelasKapten").value.trim();
 
-      if(!namaTim||!nama||!kelas) throw new Error("Data tim dan kapten wajib diisi.");
+      if(!namaTim||!nama||!kelas) {
+        throw new Error("Data tim dan kapten wajib diisi.");
+      }
 
       anggota.push({nama,kelas,peran:"Inti"});
 
@@ -626,14 +658,32 @@ $("formPendaftaran").addEventListener("submit",async event=>{
       document.querySelectorAll("#anggotaCadangan .reserve-row").forEach(row=>{
         const namaCadangan=row.querySelector("[data-reserve-name]").value.trim();
         const kelasCadangan=row.querySelector("[data-reserve-class]").value.trim();
+
         if(!namaCadangan&&!kelasCadangan) return;
-        if(!namaCadangan||!kelasCadangan) throw new Error("Lengkapi nama dan kelas setiap anggota cadangan.");
-        anggota.push({nama:namaCadangan,kelas:kelasCadangan,peran:"Cadangan"});
+        if(!namaCadangan||!kelasCadangan) {
+          throw new Error("Lengkapi nama dan kelas setiap anggota cadangan.");
+        }
+
+        anggota.push({
+          nama:namaCadangan,
+          kelas:kelasCadangan,
+          peran:"Cadangan"
+        });
       });
+
+      if(anggota.some(a=>!a.nama||!a.kelas)) {
+        throw new Error("Lengkapi nama dan kelas seluruh anggota tim.");
+      }
+
+      if(pilihan==="Badminton" && anggota.length!==2) {
+        throw new Error("Badminton wajib terdiri dari 2 orang.");
+      }
     } else {
       nama=$("namaIndividu").value.trim();
       kelas=$("kelasIndividu").value.trim();
-      if(!nama||!kelas) throw new Error("Nama dan kelas peserta wajib diisi.");
+      if(!nama||!kelas) {
+        throw new Error("Nama dan kelas peserta wajib diisi.");
+      }
     }
 
     tombol.textContent="MENGIRIM PENDAFTARAN...";
@@ -644,11 +694,13 @@ $("formPendaftaran").addEventListener("submit",async event=>{
       p_whatsapp:whatsapp,
       p_lomba:pilihan,
       p_nama_tim:namaTim,
-      p_anggota:anggota
+      p_anggota:anggota,
+      p_kategori:kategori
     });
 
     if(error) {
       const errorText=String(error.message||"").toLowerCase();
+
       if(errorText.includes("kuota")||errorText.includes("full")||errorText.includes("penuh")) {
         await muatSlots();
         tampilSlotFull();
@@ -679,6 +731,9 @@ $("formPendaftaran").addEventListener("submit",async event=>{
     $("formPendaftaran").reset();
     $("formTim").hidden=true;
     $("formIndividu").hidden=true;
+    $("formKategori").hidden=true;
+    $("kategoriBadminton").required=false;
+    $("cadanganSection").hidden=false;
     $("anggotaInti").replaceChildren();
     $("anggotaCadangan").replaceChildren();
     $("selectedSlotInfo").style.display="none";
@@ -697,7 +752,7 @@ $("formPendaftaran").addEventListener("submit",async event=>{
   }
 });
 
-// HITUNG MUNDUR WITA
+// COUNTDOWN WITA
 function hitungMundur() {
   const sekarang=Date.now();
   const buka=new Date("2026-12-06T00:00:00+08:00").getTime();
@@ -737,7 +792,7 @@ function hitungMundur() {
 hitungMundur();
 setInterval(hitungMundur,1000);
 
-// PERBARUI INFORMASI KUOTA SECARA BERKALA
+// UPDATE SLOT OTOMATIS
 setInterval(muatSlots,15000);
 </script>
 </body>
